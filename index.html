@@ -122,7 +122,29 @@
 
   #progress{position:fixed;left:0;top:0;height:3px;background:var(--grad);z-index:30;width:0}
 
+  .m-only{display:none}
   @media (max-width:760px){
+    .m-hide{display:none!important} .m-only{display:block}
+    .beat,.beat.right,.beat.center{min-height:100vh;align-items:flex-end;justify-content:center;padding:0 12px 14px}
+    .card{width:100%;max-width:none!important;padding:16px 18px;border-radius:18px}
+    .card h2{font-size:23px;margin-bottom:8px}
+    .card p{font-size:14px;line-height:1.5}
+    .eyebrow{font-size:11px;margin-bottom:6px}
+    .specs{gap:6px;margin-top:10px} .spec{padding:8px 10px} .spec b{font-size:16px} .spec span{font-size:11.5px}
+    .addons{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+    .addon{flex:0 0 80%;scroll-snap-align:center}
+    .swipe{font-size:11.5px;color:var(--muted);margin-top:6px}
+    .tag{font-size:12px;padding:5px 9px;border-radius:9px;border-width:1.5px} .tag small{display:none}
+    .tag.plain{font-size:11.5px;padding:4px 8px;white-space:normal;max-width:180px}
+    .hero{padding:0 16px 5vh}
+    .hero h1{font-size:36px}
+    .hero .sub{font-size:15px;margin-top:10px}
+    .hero .ctas{margin-top:16px}
+    .scrollhint{margin-top:14px}
+    #curve{margin-top:8px} .readout div{font-size:22px} .readout{margin-top:6px}
+    .tabs{margin:10px 0 4px} .tabs button{padding:7px 10px;font-size:12.5px}
+    .bars{margin-top:10px;gap:8px} .ways{margin-top:12px} .ways div{padding:10px;font-size:12.5px}
+    .stats div{font-size:24px} .grid3{gap:8px;margin-top:12px} .grid3>div{padding:12px}
     header img{height:32px}
     .beat,.beat.right{justify-content:center;align-items:flex-end;padding-bottom:28px}
     .card{padding:22px}
@@ -145,7 +167,8 @@
   <!-- 0 Hero -->
   <section class="hero" data-beat="0">
     <h1>Two sources of power. <span class="accent">One roof.</span></h1>
-    <p class="sub">The VertX vertical-axis wind turbine and Necon solar, engineered to work together on your factory, mall or hospital roof, and to bring your power bill down.</p>
+    <p class="sub m-hide">The VertX vertical-axis wind turbine and Necon solar, engineered to work together on your factory, mall or hospital roof, and to bring your power bill down.</p>
+    <p class="sub m-only">VertX wind + Necon solar on your roof, built to bring your power bill down.</p>
     <div class="ctas"><a class="btn" href="#contact">Book a free site assessment</a><a class="btn ghost" href="#vertx">Meet VertX</a></div>
     <p class="scrollhint">Scroll to explore ↓</p>
   </section>
@@ -155,7 +178,8 @@
     <div class="card">
       <p class="eyebrow">VertX 1000-2VX</p>
       <h2>Wind from <span class="accent">every direction</span>.</h2>
-      <p>A helical vertical-axis rotor catches wind from all 360°, so it never needs to turn and face it. Underneath it sits a modular, low-torque axial-flux permanent-magnet generator: high torque at low RPM, with little noise or vibration.</p>
+      <p class="m-only">Catches wind from all 360°, with a low-torque axial-flux generator underneath.</p>
+      <p class="m-hide">A helical vertical-axis rotor catches wind from all 360°, so it never needs to turn and face it. Underneath it sits a modular, low-torque axial-flux permanent-magnet generator: high torque at low RPM, with little noise or vibration.</p>
       <div class="specs">
         <div class="spec"><b>1,000 W</b><span>rated at 17.5 m/s</span></div>
         <div class="spec"><b>2 m/s</b><span>low-wind start</span></div>
@@ -170,13 +194,13 @@
     <div class="card">
       <p class="eyebrow">Power curve</p>
       <h2>More wind, <span class="accent">more power</span>.</h2>
-      <p>How much power one 1 kW VertX makes as the wind picks up, from a light breeze to a storm.</p>
+      <p class="m-hide">How much power one 1 kW VertX makes as the wind picks up, from a light breeze to a storm.</p>
       <svg id="curve" viewBox="0 0 380 190" role="img" aria-label="VertX power curve: output rises from 140 W at 2.5 m/s to 1,170 W at 18 m/s"></svg>
       <div class="readout">
         <div id="ws">2.5<small>wind speed, m/s</small></div>
         <div id="pw">140<small>output, watts</small></div>
       </div>
-      <p class="note">Rotor efficiency is 22.5% to 34%, depending on the wind speed at the site. Cut-off at 18 m/s. Tested to EN/IEC 61400-2.</p>
+      <p class="note m-hide">Rotor efficiency is 22.5% to 34%, depending on the wind speed at the site. Cut-off at 18 m/s. Tested to EN/IEC 61400-2.</p>
     </div>
   </section>
 
@@ -185,7 +209,8 @@
     <div class="card">
       <p class="eyebrow">The hybrid roof</p>
       <h2>Stack it. <span class="accent">Sun on top, wind below.</span></h2>
-      <p>VertX units stack into a wind wall, three tiers high, along the edge of your factory roof. A row of solar modules sits on top of the wall, and more solar rows cover the open roof. More power from the same footprint.</p>
+      <p class="m-only">VertX units stacked three high on the roof edge, solar on top and across the roof.</p>
+      <p class="m-hide">VertX units stack into a wind wall, three tiers high, along the edge of your factory roof. A row of solar modules sits on top of the wall, and more solar rows cover the open roof. More power from the same footprint.</p>
       <div class="specs">
         <div class="spec"><b>3 tiers</b><span>VertX units stacked in one frame</span></div>
         <div class="spec"><b>Solar canopy</b><span>modules on top of the wind wall</span></div>
@@ -215,7 +240,7 @@
     <div class="card" style="max-width:520px">
       <p class="eyebrow">Turnkey add-ons</p>
       <h2>Built to run <span class="accent">clean and hands-free</span>.</h2>
-      <p>Every Necon system can be fitted with the extras that keep it producing year after year.</p>
+      <p class="m-hide">Every Necon system can be fitted with the extras that keep it producing year after year.</p>
       <div class="addons">
         <div class="addon"><b><i></i>Automatic sprinkler cleaning</b><span>A sprinkler on every panel, with water tank, pump set and timer. Panels are washed automatically for 5 minutes a day.</span></div>
         <div class="addon"><b><i></i>Ceramic anti-scratch coating</b><span>A scratch-proof ceramic layer on every solar panel, so dust and cleaning don't wear the glass.</span></div>
@@ -224,6 +249,7 @@
         <div class="addon"><b><i></i>Supervised installation</b><span>Our engineers supervise installation, synchronisation and testing through commissioning.</span></div>
         <div class="addon"><b><i></i>Generation insurance</b><span>Available: a United India policy that pays out if yearly generation falls short.</span></div>
       </div>
+      <p class="swipe m-only">Swipe for more →</p>
     </div>
   </section>
 
@@ -232,7 +258,8 @@
     <div class="card">
       <p class="eyebrow">After sunset</p>
       <h2>When the sun sets, <span class="accent">the wind keeps working</span>.</h2>
-      <p>Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. The glowing lines show the power path: wind wall and solar rows feed one hybrid sync panel on the roof, which sends the power down to your building's LT panel and straight into your load.</p>
+      <p class="m-only">After dark, solar rests and VertX keeps generating. The glowing lines show power flowing to your building.</p>
+      <p class="m-hide">Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. The glowing lines show the power path: wind wall and solar rows feed one hybrid sync panel on the roof, which sends the power down to your building's LT panel and straight into your load.</p>
       <div class="meters" aria-label="Illustration of generation through the evening">
         <div class="meter"><span>Solar</span><div><i id="mSolar" style="width:90%;background:#4FC3EF"></i></div><em id="tSolar">generating</em></div>
         <div class="meter"><span>VertX wind</span><div><i id="mWind" style="width:70%;background:var(--grad)"></i></div><em id="tWind">generating</em></div>
@@ -250,7 +277,7 @@
         <div class="bar">Monthly loan EMI, designed to sit at or below it<i style="width:82%;background:var(--grad)"></i></div>
         <div class="bar">After the loan: your own power<i style="width:8%;background:var(--lime)"></i></div>
       </div>
-      <p class="note">Illustration only. Your proposal is built from your own bills and roof.</p>
+      <p class="note m-hide">Illustration only. Your proposal is built from your own bills and roof.</p>
       <div class="ways">
         <div><b>Outright purchase</b>Own it from day one. Claim 40/40/20 accelerated depreciation and GST input credit.</div>
         <div><b>Loan</b>25% down, 5 years. Financing partners include Ecofy, AEREM and Siemens.</div>
@@ -565,7 +592,7 @@ function camAt(s){
   v1.fromArray(a.p).lerp(v2.fromArray(b.p),f);
   camT.fromArray(a.t).lerp(v2.fromArray(b.t),f);
   v1.sub(camT).multiplyScalar(zoom).add(camT);
-  if(zoom>1&&s<1){camT.y-=.6*(1-s);v1.sub(camT).multiplyScalar(1+.35*(1-s)).add(camT)}
+  if(zoom>1&&s<2.6){v1.sub(camT).multiplyScalar(1+.3*Math.min(1,2.6-s)).add(camT)}
   camera.position.copy(v1); camera.lookAt(camT);
 }
 
@@ -602,7 +629,10 @@ TAGS.forEach(t=>{if(!t.d)return; t.el.classList.toggle('left',t.d[0]<0);
 const skyDay=[new THREE.Color('#5EC4EE'),new THREE.Color('#E8F6FC')], skyDusk=[new THREE.Color('#04060D'),new THREE.Color('#22203A')];
 const tmp=new THREE.Vector3(), clock=new THREE.Clock(), Q=new THREE.Quaternion(), UP=new THREE.Vector3(0,1,0), SC=new THREE.Vector3(); let angle=0;
 
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;
+  // phones: push the 3D subject into the top half, above the text card
+  if(mobile())camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.24,innerWidth,innerHeight); else camera.clearViewOffset();
+  camera.updateProjectionMatrix()}
 addEventListener('resize',resize); resize(); readScroll();
 
 function frame(){
@@ -648,7 +678,7 @@ function frame(){
     const x=(tmp.x+1)/2*innerWidth, y=(1-tmp.y)/2*innerHeight;
     let lx=x,ly=y;
     if(t.d){const w=t.el.offsetWidth, left=mobile()?x>innerWidth/2:t.d[0]<0; t.el.classList.toggle('left',left);
-      lx=x+(left?-1:1)*Math.abs(t.d[0])*sm; ly=Math.min(innerHeight-40,Math.max(90,y+t.d[1]*sm));
+      lx=x+(left?-1:1)*Math.abs(t.d[0])*sm; ly=Math.min(mobile()?innerHeight*.5:innerHeight-40,Math.max(80,y+t.d[1]*sm));
       lx=left?Math.max(w+8,lx):Math.min(innerWidth-w-8,lx)}
     t.el.style.left=lx+'px'; t.el.style.top=ly+'px'; t.el.style.opacity=o;
     if(t.line){t.line.setAttribute('x1',x);t.line.setAttribute('y1',y);t.line.setAttribute('x2',lx);t.line.setAttribute('y2',ly);
