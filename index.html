@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Necon | Solar + VertX Wind Hybrid for Industry</title>
+<meta name="description" content="Necon's VertX vertical-axis wind turbine and solar modules on one roof. Outright purchase or a loan where the EMI can sit below your electricity bill.">
+<link rel="icon" href="assets/necon-mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#4FC3EF; --lime:#C4D82E; --leaf:#6CBF5A; --ink:#0E2233; --muted:#5A6B78;
+    --glass:rgba(255,255,255,.72); --line:rgba(14,34,51,.12);
+    --grad:linear-gradient(100deg,var(--lime),var(--leaf) 45%,var(--sky));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#BFE6F7;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.02em}
+  #scene{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,4vw,48px);background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));}
+  header img{height:42px;mix-blend-mode:multiply}
+  .btn{display:inline-block;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);
+    padding:12px 20px;border-radius:999px;background:var(--grad);box-shadow:0 6px 20px rgba(79,195,239,.35);transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:rgba(255,255,255,.8);box-shadow:none;border:1px solid var(--line)}
+
+  main{position:relative;z-index:10}
+  .beat{min-height:100vh;display:flex;align-items:center;padding:110px clamp(16px,5vw,72px) 60px;pointer-events:none}
+  .beat.right{justify-content:flex-end}
+  .beat.center{justify-content:center;text-align:center}
+  .card{pointer-events:auto;max-width:440px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:28px 30px;box-shadow:0 20px 60px rgba(14,34,51,.12);
+    opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .card.in{opacity:1;transform:none}
+  .dark .card{background:rgba(14,26,48,.62);color:#EAF4FB;border-color:rgba(255,255,255,.12)}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-bottom:10px}
+  .card h2{font-size:clamp(26px,3.2vw,38px);line-height:1.12;margin-bottom:14px}
+  .card p{font-size:16px;line-height:1.6;color:var(--muted)}
+  .dark .card p{color:#B9CCDA}
+  .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(16px,5vw,72px) 9vh;pointer-events:none}
+  .hero h1{font-size:clamp(38px,6.4vw,84px);line-height:1.02;max-width:12ch;text-shadow:0 2px 30px rgba(255,255,255,.5)}
+  .hero .sub{margin-top:18px;font-size:clamp(16px,1.6vw,19px);max-width:44ch;color:#25445A;font-weight:500}
+  .hero .ctas{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+  .scrollhint{margin-top:34px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#25445A;opacity:.7}
+
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .spec{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .spec b{display:block;font-family:Sora;font-size:20px}
+  .spec span{font-size:12.5px;color:var(--muted)}
+
+  /* labels over 3D */
+  .tag{position:fixed;z-index:15;pointer-events:none;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;
+    padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--line);
+    transform:translate(14px,-50%);opacity:0;transition:opacity .3s}
+  .tag::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:1.5px;background:var(--ink)}
+
+  /* power curve */
+  #curve{width:100%;height:auto;margin-top:16px;overflow:visible}
+  #curve text{font-family:Manrope;font-size:11px;fill:var(--muted)}
+  .readout{display:flex;gap:18px;margin-top:10px;font-family:Sora}
+  .readout div{font-size:26px;font-weight:700}
+  .readout small{display:block;font-family:Manrope;font-size:12px;font-weight:600;color:var(--muted)}
+  .note{font-size:12px!important;margin-top:10px;opacity:.85}
+
+  /* panel tabs */
+  .tabs{display:flex;gap:6px;margin:16px 0 6px;flex-wrap:wrap}
+  .tabs button{font:600 13px Manrope;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* bill */
+  .bars{margin-top:18px;display:grid;gap:12px}
+  .bar{font-size:13px;font-weight:700}
+  .bar i{display:block;height:16px;border-radius:8px;margin-top:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .card.in .bar i{transform:scaleX(1)}
+  .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .ways div{border-radius:14px;padding:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:13.5px;line-height:1.5}
+  .ways b{display:block;font-family:Sora;font-size:16px;color:#fff;margin-bottom:4px}
+
+  /* trust */
+  .trust{max-width:1080px;width:100%}
+  .trust .card{max-width:none}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;text-align:left}
+  .grid3 > div{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .grid3 h3{font-size:15px;margin-bottom:8px}
+  .grid3 li{font-size:13.5px;color:var(--muted);line-height:1.55;list-style:none}
+  .stats{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin:8px 0 6px}
+  .stats div{font-family:Sora;font-size:clamp(26px,3.4vw,40px);font-weight:700}
+  .stats small{display:block;font-family:Manrope;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .contact{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  footer{position:relative;z-index:10;background:#fff;text-align:center;font-size:12.5px;color:var(--muted);padding:30px 16px 40px;line-height:1.7}
+
+  #progress{position:fixed;left:0;top:0;height:3px;background:var(--grad);z-index:30;width:0}
+
+  @media (max-width:760px){
+    header img{height:32px}
+    .beat,.beat.right{justify-content:center;align-items:flex-end;padding-bottom:28px}
+    .card{padding:22px}
+    .grid3{grid-template-columns:1fr}
+    .hide-m{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.bar i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <img src="assets/necon-logo-full.jpg" alt="Necon: Clean Energy, Smart Future, Infinite Tomorrow">
+  <a class="btn" href="#contact">Book a site assessment</a>
+</header>
+
+<main>
+  <!-- 0 Hero -->
+  <section class="hero" data-beat="0">
+    <h1>Two sources of power. <span class="accent">One roof.</span></h1>
+    <p class="sub">The VertX vertical-axis wind turbine and Necon solar, engineered to work together on your factory, mall or hospital roof, and to bring your power bill down.</p>
+    <div class="ctas"><a class="btn" href="#contact">Book a free site assessment</a><a class="btn ghost" href="#vertx">Meet VertX</a></div>
+    <p class="scrollhint">Scroll to explore ↓</p>
+  </section>
+
+  <!-- 1 VertX inside -->
+  <section class="beat right" id="vertx" data-beat="1">
+    <div class="card">
+      <p class="eyebrow">VertX 1000-2VX</p>
+      <h2>Wind from <span class="accent">every direction</span>.</h2>
+      <p>A helical vertical-axis rotor catches wind from all 360°, so it never needs to turn and face it. Underneath it sits a modular, low-torque axial-flux permanent-magnet generator: high torque at low RPM, with little noise or vibration.</p>
+      <div class="specs">
+        <div class="spec"><b>1,000 W</b><span>rated at 17.5 m/s</span></div>
+        <div class="spec"><b>2 m/s</b><span>low-wind start</span></div>
+        <div class="spec"><b>180 km/h</b><span>wind withstood</span></div>
+        <div class="spec"><b>35–40 kg</b><span>full system, roof-friendly</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Power curve -->
+  <section class="beat" data-beat="2">
+    <div class="card">
+      <p class="eyebrow">Power curve</p>
+      <h2>More wind, <span class="accent">more power</span>.</h2>
+      <p>Output of one 1 kW VertX at each wind speed, from the product data sheet.</p>
+      <svg id="curve" viewBox="0 0 380 190" role="img" aria-label="VertX power curve: output rises from 140 W at 2.5 m/s to 1,170 W at 18 m/s"></svg>
+      <div class="readout">
+        <div id="ws">2.5<small>wind speed, m/s</small></div>
+        <div id="pw">140<small>output, watts</small></div>
+      </div>
+      <p class="note">Rotor efficiency is 22.5% to 34%, depending on the wind speed at the site. Cut-off at 18 m/s. Tested to EN/IEC 61400-2.</p>
+    </div>
+  </section>
+
+  <!-- 3 Roof -->
+  <section class="beat right" data-beat="3">
+    <div class="card">
+      <p class="eyebrow">The hybrid roof</p>
+      <h2>Sun by day. <span class="accent">Wind day and night.</span></h2>
+      <p>A wall of VertX turbines along the roof edge, with rows of solar modules in front. The same roof makes power from two sources, through one hybrid sync and power-factor panel, straight into your building's load.</p>
+      <div class="specs">
+        <div class="spec"><b>Ceramic</b><span>anti-scratch module coating</span></div>
+        <div class="spec"><b>Auto</b><span>sprinkler panel cleaning</span></div>
+        <div class="spec"><b>~120 days</b><span>order to commissioning, turnkey</span></div>
+        <div class="spec"><b>O&amp;M</b><span>we run it after we build it</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Solar -->
+  <section class="beat" id="solar" data-beat="4">
+    <div class="card">
+      <p class="eyebrow">Necon solar modules · assembled in-house</p>
+      <h2>A module for <span class="accent">every roof</span>.</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-p="0">TOPCon 590</button>
+        <button role="tab" aria-selected="false" data-p="1">Mono PERC 550</button>
+        <button role="tab" aria-selected="false" data-p="2">Compact 410</button>
+      </div>
+      <p id="pdesc"></p>
+      <div class="specs" id="pspecs"></div>
+    </div>
+  </section>
+
+  <!-- 5 Dusk -->
+  <section class="beat right dark" data-beat="5">
+    <div class="card">
+      <p class="eyebrow">After sunset</p>
+      <h2>When the sun sets, <span class="accent">the wind keeps working</span>.</h2>
+      <p>Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. Two sources mean a steadier generation profile and more of your load met on site.</p>
+      <p class="note">Generation insurance is available: a United India policy that pays out if yearly generation falls short, measured with independent satellite data.</p>
+    </div>
+  </section>
+
+  <!-- 6 Bill -->
+  <section class="beat dark" data-beat="6">
+    <div class="card">
+      <p class="eyebrow">Two ways to buy</p>
+      <h2>Pay an EMI instead of a bill. <span class="accent">Then the power is yours.</span></h2>
+      <div class="bars" aria-label="Illustration only">
+        <div class="bar">Today's electricity bill<i style="width:100%;background:#E7EEF3"></i></div>
+        <div class="bar">Monthly loan EMI, designed to sit at or below it<i style="width:82%;background:var(--grad)"></i></div>
+        <div class="bar">After the loan: your own power<i style="width:8%;background:var(--lime)"></i></div>
+      </div>
+      <p class="note">Illustration only. Your proposal is built from your own bills and roof.</p>
+      <div class="ways">
+        <div><b>Outright purchase</b>Own it from day one. Claim 40/40/20 accelerated depreciation and GST input credit.</div>
+        <div><b>Loan</b>25% down, 5 years. Financing partners include Ecofy, AEREM and Siemens.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Trust + CTA -->
+  <section class="beat center" id="contact" data-beat="7">
+    <div class="trust"><div class="card">
+      <p class="eyebrow">Why Necon</p>
+      <h2>Built in India, <span class="accent">backed for decades</span>.</h2>
+      <div class="stats">
+        <div>1.3 GW<small>under execution</small></div>
+        <div>6<small>manufacturing facilities</small></div>
+        <div>10<small>hybrid power parks</small></div>
+        <div>20+ yrs<small>of experience</small></div>
+      </div>
+      <div class="grid3">
+        <div><h3>Warranties</h3><ul>
+          <li>VertX: 12 yrs product, 30 yrs linear performance</li>
+          <li>Solar: 12 yrs product, 25–30 yrs performance by model</li>
+          <li>Inverter: 10 yrs manufacturer warranty</li></ul></div>
+        <div><h3>Certified</h3><ul>
+          <li>IEC 61400-2:2013 (UQ-2026042831)</li>
+          <li>IEC 61400-12-1 · CE</li>
+          <li>IS 14286 · IEC 61730</li>
+          <li>ISO 9001 · 14001 · 45001</li></ul></div>
+        <div><h3>Recognised</h3><ul>
+          <li>Top 10 EPC in C&amp;I Solar, FY2026 (ecofy)</li>
+          <li>VertX made in Sanand, Gujarat (100 MW/yr)</li>
+          <li>200 MW Ghaziabad plant from 2027 with Central Electronics Ltd</li></ul></div>
+      </div>
+      <div class="contact">
+        <a class="btn" href="mailto:rohan.jaiswal@necon.in?subject=Free%20site%20assessment">Book a free site assessment</a>
+        <a class="btn ghost" href="tel:+918851001041">+91 88510 01041</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <b>Rohan Jaiswal</b>, Vice President Sales · rohan.jaiswal@necon.in · <a href="https://www.necon.in">www.necon.in</a><br>
+  Regional office: Z-47, Tatvam Villas, Sector 48, Gurugram 122018, Haryana<br>
+  Corporate office: Aarnav 4, Survey No. 973/2, Chacharvadi Vasna, Near Arvind Mega Park, Sanand, Ahmedabad 382 210, Gujarat<br>
+  © 2026 Necon Renewable Energy
+</footer>
+
+<div class="tag" id="t0">Twin helical rotors · 360° capture</div>
+<div class="tag" id="t1">Axial-flux PM generator</div>
+<div class="tag" id="t2">445 mm Ø × 1,250 mm per rotor</div>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- data ---------- */
+const CURVE=[[1,120],[2.5,140],[3,176],[4,220],[5,252],[6,288],[7,320],[8,348],[9,384],[10,424],[11,460],[12,500],[13,584],[14,632],[15,677],[16,822],[17,986],[18,1170]].filter(d=>d[0]>=2.5);
+const PANELS=[
+  {d:'N-type TOPCon bifacial, 144-cell. Our highest-output module, for large roofs and hybrid parks.',s:[['560–590 Wp','power class'],['22.80%','rated efficiency'],['Bifacial','N-type TOPCon'],['12 + 30 yrs','product + performance']]},
+  {d:'Mono PERC bifacial, 144-cell (NSTC144MP-550T). Up to 660 W with rear-side gain. IP68, 5400 Pa snow load.',s:[['525–555 Wp','power class'],['21.29%','module efficiency (STC)'],['Bifacial','transparent backsheet'],['12 + 25 yrs','product + power']]},
+  {d:'Compact mono PERC half-cut (TST 108 MPH), for rooftops where space and heat matter.',s:[['390–410 Wp','power class'],['20.95%','rated efficiency'],['Half-cut','108 cells'],['12 + 30 yrs','product + performance']]}
+];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=()=>innerWidth<760;
+
+/* ---------- panel tabs ---------- */
+const tabs=[...document.querySelectorAll('.tabs button')];
+function showPanel(i){
+  tabs.forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  document.getElementById('pdesc').textContent=PANELS[i].d;
+  document.getElementById('pspecs').innerHTML=PANELS[i].s.map(([b,s])=>`<div class="spec"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+tabs.forEach((b,i)=>b.onclick=()=>showPanel(i)); showPanel(0);
+
+/* ---------- curve svg ---------- */
+const svg=document.getElementById('curve');
+const X=w=>34+(w-2)/(18-2)*336, Y=p=>170-p/1200*160;
+let g='';
+[0,400,800,1200].forEach(p=>g+=`<line x1="34" x2="370" y1="${Y(p)}" y2="${Y(p)}" stroke="rgba(14,34,51,.1)"/><text x="0" y="${Y(p)+4}">${p}W</text>`);
+[3,6,9,12,15,18].forEach(w=>g+=`<text x="${X(w)-6}" y="186">${w}</text>`);
+const d=CURVE.map(([w,p],i)=>(i?'L':'M')+X(w).toFixed(1)+' '+Y(p).toFixed(1)).join(' ');
+g+=`<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#C4D82E"/><stop offset=".5" stop-color="#6CBF5A"/><stop offset="1" stop-color="#4FC3EF"/></linearGradient></defs>`;
+g+=`<path id="cpath" d="${d}" fill="none" stroke="url(#cg)" stroke-width="4" stroke-linecap="round"/><circle id="cdot" r="6" fill="#0E2233"/>`;
+svg.innerHTML=g;
+const cpath=document.getElementById('cpath'), cdot=document.getElementById('cdot'), L=cpath.getTotalLength();
+cpath.style.strokeDasharray=L;
+function powerAt(w){for(let i=1;i<CURVE.length;i++){const[a,pa]=CURVE[i-1],[b,pb]=CURVE[i];if(w<=b)return pa+(pb-pa)*(w-a)/(b-a)}return 1170}
+
+/* ---------- three ---------- */
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.5:2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(40,1,0.05,600);
+
+// sky dome
+const skyU={top:{value:new THREE.Color('#5EC4EE')},bot:{value:new THREE.Color('#E8F6FC')}};
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(400,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:skyU,depthWrite:false,
+  vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 top,bot;varying float h;void main(){gl_FragColor=vec4(mix(bot,top,smoothstep(-.05,.5,h)),1.);}'})));
+scene.fog=new THREE.Fog('#DDF1FA',60,260);
+
+const hemi=new THREE.HemisphereLight('#ffffff','#9fb7c4',1.1); scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff6e6',2.4); sun.position.set(18,30,14); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,far:90}); scene.add(sun);
+
+// building + roof
+const concrete=new THREE.MeshStandardMaterial({color:'#D9DEE2',roughness:.9});
+const bld=new THREE.Mesh(new THREE.BoxGeometry(44,9,28),new THREE.MeshStandardMaterial({color:'#EEF1F3',roughness:.8}));
+bld.position.y=-4.6; bld.receiveShadow=true; scene.add(bld);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(44,.2,28),concrete); roof.position.y=-.1; roof.receiveShadow=true; scene.add(roof);
+const winMat=new THREE.MeshStandardMaterial({color:'#9fb4c2',emissive:'#ffcc77',emissiveIntensity:0});
+for(let i=0;i<14;i++){const w=new THREE.Mesh(new THREE.PlaneGeometry(2,1.4),winMat);w.position.set(-19.5+i*3,-4.5,14.01);scene.add(w)}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshStandardMaterial({color:'#B8C9A8',roughness:1}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-9.1; ground.receiveShadow=true; scene.add(ground);
+
+// VertX twin-rotor unit, modelled on the product (real scale in metres)
+const blueMat=new THREE.MeshStandardMaterial({color:'#2E9BDB',metalness:.1,roughness:.38,side:THREE.DoubleSide,transparent:true});
+const limeMat=new THREE.MeshStandardMaterial({color:'#B8D432',metalness:.1,roughness:.38,side:THREE.DoubleSide,transparent:true});
+const bladeMats=[blueMat,limeMat];
+const metal=new THREE.MeshStandardMaterial({color:'#C9D1D7',metalness:.75,roughness:.28});
+const canopyMat=new THREE.MeshStandardMaterial({color:'#F7F9FA',roughness:.35});
+const genMat=new THREE.MeshStandardMaterial({color:'#B9C1C7',metalness:.55,roughness:.35,emissive:'#C4D82E',emissiveIntensity:0});
+const RH=1.25, RMAX=.2225;
+const radiusAt=t=>RMAX*(.42+.58*Math.pow(Math.sin(Math.PI*t),.8));     // spindle: narrow ends, full belly
+const TWIST=Math.PI*1.05, BW=2.2;                                       // ~190° twist, broad blades
+function bladePoint(t,u,b,out){const r=radiusAt(t)*(1-.16*Math.sin(Math.PI*u));const a=b*Math.PI+TWIST*t+u*BW;return out.set(r*Math.cos(a),t*RH,r*Math.sin(a))}
+function bladeGeo(b){const pos=[],idx=[],v=new THREE.Vector3(),NT=70,NU=14;
+  for(let i=0;i<=NT;i++)for(let j=0;j<=NU;j++){bladePoint(i/NT,j/NU,b,v);pos.push(v.x,v.y,v.z)}
+  for(let i=0;i<NT;i++)for(let j=0;j<NU;j++){const a=i*(NU+1)+j,c=a+NU+1;idx.push(a,c,a+1,a+1,c,c+1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function ribGeo(b,t){const pts=[],v=new THREE.Vector3();for(let j=0;j<=14;j++){bladePoint(t,j/14,b,v);pts.push(v.clone().multiplyScalar(1.012).setY(t*RH))}
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,.006,5,false)}
+const BLADES=[bladeGeo(0),bladeGeo(1)];
+const RIBS=[0,1].map(b=>[.17,.33,.5,.67,.83].map(t=>ribGeo(b,t)));
+// rounded canopy
+const cs=new THREE.Shape(),W=1.22,D=.5,R=.18;
+cs.moveTo(-W/2+R,-D/2);cs.lineTo(W/2-R,-D/2);cs.quadraticCurveTo(W/2,-D/2,W/2,-D/2+R);cs.lineTo(W/2,D/2-R);cs.quadraticCurveTo(W/2,D/2,W/2-R,D/2);
+cs.lineTo(-W/2+R,D/2);cs.quadraticCurveTo(-W/2,D/2,-W/2,D/2-R);cs.lineTo(-W/2,-D/2+R);cs.quadraticCurveTo(-W/2,-D/2,-W/2+R,-D/2);
+const CANOPY=new THREE.ExtrudeGeometry(cs,{depth:.07,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:4});CANOPY.rotateX(-Math.PI/2);
+const logoTex=new THREE.TextureLoader().load('assets/necon-logo-full.jpg');logoTex.colorSpace=THREE.SRGBColorSpace;
+const LOGO=new THREE.MeshBasicMaterial({map:logoTex,transparent:true,opacity:.95});
+const box=(w,h,d,m,x,y,z,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o};
+function makeTurbine(){
+  const t=new THREE.Group(), rotors=[], BASE=.2;
+  [-.28,.28].forEach((x,k)=>{const rotor=new THREE.Group();
+    for(let b=0;b<2;b++){const m=new THREE.Mesh(BLADES[b],bladeMats[(b+k)%2]);m.castShadow=true;rotor.add(m);
+      RIBS[b].forEach(g=>rotor.add(new THREE.Mesh(g,bladeMats[(b+k)%2])))}
+    for(const y of [0,RH]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.02,24),metal);c.position.y=y;rotor.add(c)}
+    rotor.position.set(x,BASE,0); t.add(rotor); rotors.push({rotor,dir:k?-1:1});
+    box(.36,.13,.34,genMat,x,.09,0,t);                                   // generator housing
+  });
+  box(1.1,.03,.06,metal,0,.04,0,t);                                      // base bar
+  const top=BASE+RH+.05;
+  for(const x of [-.58,.58])for(const z of [-.2,.2]) box(.04,top+.04,.04,metal,x,(top+.04)/2,z,t);   // posts
+  for(const x of [-.58,.58]){const br=box(.025,.9,.025,metal,x,top/2,0,t);br.rotation.x=.5}             // side braces
+  const can=new THREE.Mesh(CANOPY,canopyMat);can.position.y=top;can.castShadow=true;t.add(can);
+  const lg=new THREE.Mesh(new THREE.PlaneGeometry(.55,.16),LOGO);lg.rotation.x=-Math.PI/2;lg.position.set(0,top+.122,0);t.add(lg);
+  const lf=new THREE.Mesh(new THREE.PlaneGeometry(.42,.12),LOGO);lf.position.set(0,top+.06,D/2+.03);t.add(lf);
+  t.userData={rotors}; return t}
+
+const hero=makeTurbine(); scene.add(hero);
+const turbines=[hero];
+for(let i=-7;i<=7;i++){ if(!i) continue; const t=makeTurbine(); t.position.set(i*1.45,0,0); scene.add(t); turbines.push(t)}
+const rail=window.rail={visible:true};
+
+
+// solar rows (instanced)
+const cellTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#0F2C52';x.fillRect(0,0,128,256);x.strokeStyle='rgba(160,200,240,.35)';x.lineWidth=1.5;
+  for(let i=1;i<6;i++){x.beginPath();x.moveTo(i*128/6,0);x.lineTo(i*128/6,256);x.stroke()}
+  for(let j=1;j<12;j++){x.beginPath();x.moveTo(0,j*256/12);x.lineTo(128,j*256/12);x.stroke()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+const panelMat=new THREE.MeshStandardMaterial({map:cellTex,metalness:.6,roughness:.18,emissive:'#4FC3EF',emissiveIntensity:0});
+const cols=mobile()?14:18, rows=6;
+const panels=new THREE.InstancedMesh(new THREE.BoxGeometry(1.134,.035,2.278),panelMat,cols*rows);
+panels.castShadow=true; panels.receiveShadow=true;
+const m4=new THREE.Matrix4(), q=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.26,0,0)); let k=0;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){m4.compose(new THREE.Vector3((c-(cols-1)/2)*1.2,.55,3+r*3.2),q,new THREE.Vector3(1,1,1));panels.setMatrixAt(k++,m4)}
+scene.add(panels);
+// hero panel (for close-up)
+const heroPanel=new THREE.Mesh(new THREE.BoxGeometry(1.134,.035,2.278),panelMat); heroPanel.position.set(0,.55,3); heroPanel.quaternion.copy(q);
+panels.setMatrixAt(Math.floor(cols/2),new THREE.Matrix4().makeScale(0,0,0)); scene.add(heroPanel);
+
+// clouds
+const cloudTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const clouds=[];
+for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,depthWrite:false,opacity:.75,fog:false}));
+  const near=i<18; const sc=near?2+Math.random()*3:14+Math.random()*22; s.scale.set(sc,sc*.6,1);
+  s.position.set((Math.random()-.5)*(near?14:300), near?(.3+Math.random()*2.6):(18+Math.random()*40), near?(-4-Math.random()*6):(-60-Math.random()*160));
+  s.userData.v=(near?.25:.6)*(.5+Math.random()); clouds.push(s); scene.add(s)}
+
+// wind streaks
+const streakMat=new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:0});
+const streaks=[];
+for(let i=0;i<40;i++){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(.5+Math.random()*.6,0,0)]);
+  const l=new THREE.Line(g,streakMat); l.position.set((Math.random()-.5)*5,.5+Math.random()*1.6,(Math.random()-.5)*2.5); streaks.push(l); scene.add(l)}
+
+// energy flow particles (dusk)
+const FLOW=220, flowPos=new Float32Array(FLOW*3), flowT=new Float32Array(FLOW).map(()=>Math.random());
+const flowGeo=new THREE.BufferGeometry(); flowGeo.setAttribute('position',new THREE.BufferAttribute(flowPos,3));
+const flowMat=new THREE.PointsMaterial({color:'#C4D82E',size:.18,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+scene.add(new THREE.Points(flowGeo,flowMat));
+const flowLanes=[...Array(FLOW)].map(()=>(Math.random()-.5)*26);
+function flowPoint(t,lane,out){ // turbine wall -> across roof -> down front wall to door
+  if(t<.6){const u=t/.6;out.set(lane*(1-u*.8),.15,-.7+u*14.6)} else{const u=(t-.6)/.4;out.set(lane*.2,.15-u*6,13.9+.15)} return out}
+
+/* ---------- camera keyframes (one per section) ---------- */
+const KF=[
+  {p:[3.3,1.5,3.9], t:[-1.05,.95,0]},  // hero: VertX unit, right of text
+  {p:[-1.9,1.2,2.4], t:[.1,.85,0]},     // inside VertX
+  {p:[3.0,1.8,4.2],  t:[-.9,1.0,0]},    // power curve, wider
+  {p:[16,13,24],     t:[0,0,4]},        // pull back: whole roof
+  {p:[3.2,1.6,8.6],  t:[-.6,.5,4.2]},   // solar close-up
+  {p:[-14,7,22],     t:[0,0,4]},        // dusk wide
+  {p:[10,4,28],      t:[0,-2,8]},       // bill
+  {p:[0,30,40],      t:[0,0,0]},        // trust, high aerial
+];
+const v1=new THREE.Vector3(),v2=new THREE.Vector3(),camT=new THREE.Vector3();
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function camAt(s){
+  const i=Math.min(Math.floor(s),KF.length-2), f=reduce?Math.round(s-i):ease(Math.min(Math.max(s-i,0),1));
+  const a=KF[i],b=KF[i+1], zoom=innerWidth/innerHeight<.9?1.55:1;
+  v1.fromArray(a.p).lerp(v2.fromArray(b.p),f);
+  camT.fromArray(a.t).lerp(v2.fromArray(b.t),f);
+  v1.sub(camT).multiplyScalar(zoom).add(camT);
+  if(zoom>1&&s<1){const k=.6*(1-s);camT.y-=k}  // portrait: lift turbine above hero text
+  camera.position.copy(v1); camera.lookAt(camT);
+}
+
+/* ---------- scroll state ---------- */
+const beats=[...document.querySelectorAll('[data-beat]')];
+let S=0;
+function readScroll(){
+  const mid=innerHeight*.5; let s=0;
+  beats.forEach((el,i)=>{const r=el.getBoundingClientRect(); if(r.top<=mid) s=i+Math.min(1,(mid-r.top)/r.height)-.5});
+  S=Math.max(0,Math.min(KF.length-1,s));
+  const max=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(scrollY/max*100)+'%';
+}
+addEventListener('scroll',readScroll,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.25});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+const tags=[0,1,2].map(i=>document.getElementById('t'+i));
+const tagPts=[new THREE.Vector3(.5,1.15,0),new THREE.Vector3(.46,.1,.17),new THREE.Vector3(-.5,.85,0)];
+const band=(s,a,b,fade=.35)=>Math.max(0,Math.min(1,(s-a+fade)/fade,(b-s+fade)/fade));
+const skyDay=[new THREE.Color('#5EC4EE'),new THREE.Color('#E8F6FC')], skyDusk=[new THREE.Color('#141B3A'),new THREE.Color('#F08A5D')];
+const tmp=new THREE.Vector3(), clock=new THREE.Clock(); let angle=0;
+
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',resize); resize(); readScroll();
+
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05), time=clock.elapsedTime;
+  camAt(S);
+
+  // wind speed story: beat 2 ramps 2.5 -> 18 m/s
+  const ramp=Math.max(0,Math.min(1,(S-1.6)/1.2));
+  const wind=S<3.4?2.5+ramp*15.5:6;
+  const spin=reduce?0:(.6+wind*.35);
+  angle+=spin*dt; turbines.forEach((t,i)=>t.userData.rotors.forEach(r=>r.rotor.rotation.y=r.dir*(angle+i*.7)));
+
+  // open-up beat: ghost blades, glow generator, show tags
+  // wall assembles as we pull back to the roof
+  turbines.forEach((t,i)=>{if(!i)return;const g=Math.max(0,Math.min(1,(S-2.5-i*.03)/.5));t.scale.setScalar(g<.001?.0001:1-Math.pow(1-g,3))});
+  panels.visible=heroPanel.visible=S>2.4;
+  const open=band(S,1,1,.6);
+  blueMat.opacity=limeMat.opacity=1-open*.75; genMat.emissiveIntensity=open*(.6+.3*Math.sin(time*3));
+  tags.forEach((el,i)=>{tmp.copy(tagPts[i]).project(camera);
+    el.style.left=((tmp.x+1)/2*innerWidth)+'px'; el.style.top=((1-tmp.y)/2*innerHeight)+'px'; el.style.opacity=mobile()?0:open});
+
+  // curve readout
+  const cp=band(S,2,2,.6); cpath.style.strokeDashoffset=L*(1-ramp);
+  const pt=cpath.getPointAtLength(L*ramp); cdot.setAttribute('cx',pt.x); cdot.setAttribute('cy',pt.y);
+  document.getElementById('ws').firstChild.nodeValue=wind.toFixed(1);
+  document.getElementById('pw').firstChild.nodeValue=Math.round(powerAt(wind));
+  streakMat.opacity=cp*Math.min(1,wind/10)*.8;
+  streaks.forEach(l=>{l.position.x+=dt*wind*.35; if(l.position.x>3)l.position.x=-3});
+
+  // solar close-up glint
+  panelMat.emissiveIntensity=band(S,4,4,.6)*(.08+.06*Math.sin(time*2));
+
+  // day -> dusk (beats 5-6), back to day for 7
+  const dusk=Math.min(band(S,5,6,.7),1);
+  skyU.top.value.copy(skyDay[0]).lerp(skyDusk[0],dusk); skyU.bot.value.copy(skyDay[1]).lerp(skyDusk[1],dusk);
+  scene.fog.color.copy(skyU.bot.value); sun.intensity=2.4*(1-dusk*.85); hemi.intensity=1.1*(1-dusk*.6);
+  winMat.emissiveIntensity=dusk*1.4;
+  flowMat.opacity=dusk*.9;
+  for(let i=0;i<FLOW;i++){flowT[i]=(flowT[i]+dt*.12)%1; flowPoint(flowT[i],flowLanes[i],tmp); flowPos.set([tmp.x,tmp.y,tmp.z],i*3)}
+  flowGeo.attributes.position.needsUpdate=true;
+
+  clouds.forEach(c=>{c.position.x+=c.userData.v*dt*(reduce?0:1); if(c.position.x>160)c.position.x=-160; if(c.scale.x<6&&c.position.x>7)c.position.x=-7;
+    c.material.opacity=c.scale.x<6?.75*(1-band(S,3,7,.8)):.75});
+
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
