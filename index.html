@@ -57,10 +57,33 @@
   .spec span{font-size:12.5px;color:var(--muted)}
 
   /* labels over 3D */
-  .tag{position:fixed;z-index:15;pointer-events:none;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;
+  #leaders{position:fixed;inset:0;width:100vw;height:100vh;z-index:14;pointer-events:none}
+  #leaders line{stroke:#0E2233;stroke-width:2;stroke-dasharray:5 6;animation:march 1s linear infinite}
+  #leaders circle.dot{fill:#C4D82E;stroke:#0E2233;stroke-width:2}
+  #leaders circle.ring{fill:none;stroke:#C4D82E;stroke-width:2;animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes march{to{stroke-dashoffset:-22}}
+  @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+  .tag{position:fixed;z-index:15;pointer-events:none;font-family:Sora,sans-serif;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;
+    padding:9px 14px;border-radius:12px;background:#0E2233;box-shadow:0 8px 24px rgba(14,34,51,.3);border:2px solid #C4D82E;
+    transform:translate(0,-50%);opacity:0;transition:opacity .3s}
+  .tag.left{transform:translate(-100%,-50%)}
+  .tag small{display:block;font-family:Manrope;font-weight:600;font-size:12px;color:#C4D82E;margin-top:1px}
+  .tag.plain{font-size:13px;padding:6px 11px;background:rgba(255,255,255,.92);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .addons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .addon{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .addon b{display:block;font-family:Sora;font-size:14.5px;margin-bottom:3px}
+  .addon span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+  .addon i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:6px}
+  .meters{margin-top:16px;display:grid;gap:10px}
+  .meter{font-size:13px;font-weight:700;color:#EAF4FB;display:flex;align-items:center;gap:10px}
+  .meter span{width:86px}
+  .meter div{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+  .meter div i{display:block;height:100%;border-radius:6px}
+  .meter em{font-style:normal;width:84px;font-size:12px;color:#B9CCDA}
+  .__old_tag{
     padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid var(--line);
     transform:translate(14px,-50%);opacity:0;transition:opacity .3s}
-  .tag::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:1.5px;background:var(--ink)}
+
 
   /* power curve */
   #curve{width:100%;height:auto;margin-top:16px;overflow:visible}
@@ -147,7 +170,7 @@
     <div class="card">
       <p class="eyebrow">Power curve</p>
       <h2>More wind, <span class="accent">more power</span>.</h2>
-      <p>Output of one 1 kW VertX at each wind speed, from the product data sheet.</p>
+      <p>How much power one 1 kW VertX makes as the wind picks up, from a light breeze to a storm.</p>
       <svg id="curve" viewBox="0 0 380 190" role="img" aria-label="VertX power curve: output rises from 140 W at 2.5 m/s to 1,170 W at 18 m/s"></svg>
       <div class="readout">
         <div id="ws">2.5<small>wind speed, m/s</small></div>
@@ -164,8 +187,8 @@
       <h2>Stack it. <span class="accent">Sun on top, wind below.</span></h2>
       <p>VertX units stack into a wind wall, three tiers high, along the edge of your factory roof. A row of solar modules sits on top of the wall, and more solar rows cover the open roof. More power from the same footprint.</p>
       <div class="specs">
-        <div class="spec"><b>Ceramic</b><span>anti-scratch module coating</span></div>
-        <div class="spec"><b>Auto</b><span>sprinkler panel cleaning</span></div>
+        <div class="spec"><b>3 tiers</b><span>VertX units stacked in one frame</span></div>
+        <div class="spec"><b>Solar canopy</b><span>modules on top of the wind wall</span></div>
         <div class="spec"><b>~120 days</b><span>order to commissioning, turnkey</span></div>
         <div class="spec"><b>O&amp;M</b><span>we run it after we build it</span></div>
       </div>
@@ -187,18 +210,38 @@
     </div>
   </section>
 
-  <!-- 5 Dusk -->
-  <section class="beat right dark" data-beat="5">
+  <!-- 5 Add-ons -->
+  <section class="beat right" id="addons" data-beat="5">
+    <div class="card" style="max-width:520px">
+      <p class="eyebrow">Turnkey add-ons</p>
+      <h2>Built to run <span class="accent">clean and hands-free</span>.</h2>
+      <p>Every Necon system can be fitted with the extras that keep it producing year after year.</p>
+      <div class="addons">
+        <div class="addon"><b><i></i>Automatic sprinkler cleaning</b><span>A sprinkler on every panel, with water tank, pump set and timer. Panels are washed automatically for 5 minutes a day.</span></div>
+        <div class="addon"><b><i></i>Ceramic anti-scratch coating</b><span>A scratch-proof ceramic layer on every solar panel, so dust and cleaning don't wear the glass.</span></div>
+        <div class="addon"><b><i></i>Hybrid sync &amp; power-factor panel</b><span>One control unit synchronises wind and solar with your grid supply and manages power factor.</span></div>
+        <div class="addon"><b><i></i>Mounting structure for your roof</b><span>Extra structure designed for your existing building, with automation built in.</span></div>
+        <div class="addon"><b><i></i>Supervised installation</b><span>Our engineers supervise installation, synchronisation and testing through commissioning.</span></div>
+        <div class="addon"><b><i></i>Generation insurance</b><span>Available: a United India policy that pays out if yearly generation falls short.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Dusk -->
+  <section class="beat right dark" data-beat="6">
     <div class="card">
       <p class="eyebrow">After sunset</p>
       <h2>When the sun sets, <span class="accent">the wind keeps working</span>.</h2>
       <p>Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. The glowing lines show the power path: wind wall and solar rows feed one hybrid sync panel on the roof, which sends the power down to your building's LT panel and straight into your load.</p>
-      <p class="note">Generation insurance is available: a United India policy that pays out if yearly generation falls short, measured with independent satellite data.</p>
+      <div class="meters" aria-label="Illustration of generation through the evening">
+        <div class="meter"><span>Solar</span><div><i id="mSolar" style="width:90%;background:#4FC3EF"></i></div><em id="tSolar">generating</em></div>
+        <div class="meter"><span>VertX wind</span><div><i id="mWind" style="width:70%;background:var(--grad)"></i></div><em id="tWind">generating</em></div>
+      </div>
     </div>
   </section>
 
   <!-- 6 Bill -->
-  <section class="beat dark" data-beat="6">
+  <section class="beat dark" data-beat="7">
     <div class="card">
       <p class="eyebrow">Two ways to buy</p>
       <h2>Pay an EMI instead of a bill. <span class="accent">Then the power is yours.</span></h2>
@@ -216,7 +259,7 @@
   </section>
 
   <!-- 7 Trust + CTA -->
-  <section class="beat center" id="contact" data-beat="7">
+  <section class="beat center" id="contact" data-beat="8">
     <div class="trust"><div class="card">
       <p class="eyebrow">Why Necon</p>
       <h2>Built in India, <span class="accent">backed for decades</span>.</h2>
@@ -256,13 +299,15 @@
   © 2026 Necon Renewable Energy
 </footer>
 
-<div class="tag" id="t0">Twin helical rotors · 360° capture</div>
-<div class="tag" id="t1">Axial-flux PM generator</div>
-<div class="tag" id="t2">445 mm Ø × 1,250 mm per rotor</div>
-<div class="tag" id="t3">Wind wall: VertX units stacked 3 high · solar canopy on top</div>
-<div class="tag" id="t4">Rooftop solar rows</div>
-<div class="tag" id="t5">Hybrid sync panel: wind + solar combined</div>
-<div class="tag" id="t6">Your building's LT panel → your load</div>
+<svg id="leaders" aria-hidden="true"></svg>
+<div class="tag" id="t0">Twin helical rotors<small>catch wind from all 360°</small></div>
+<div class="tag" id="t1">Axial-flux PM generator<small>high torque at low RPM</small></div>
+<div class="tag" id="t2">445 mm Ø × 1,250 mm<small>each rotor</small></div>
+<div class="tag" id="t7">Weatherproof canopy<small>aluminium frame, 35–40 kg</small></div>
+<div class="tag plain" id="t3">Wind wall: VertX units stacked 3 high · solar canopy on top</div>
+<div class="tag plain" id="t4">Rooftop solar rows</div>
+<div class="tag plain" id="t5">Hybrid sync panel: wind + solar combined</div>
+<div class="tag plain" id="t6">Your building's LT panel → your load</div>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -374,8 +419,8 @@ for(let i=0;i<60;i++){const x=(rnd()-.5)*140,z=BZC+BZ/2+6+rnd()*4+(i%2?16:0); if
   add(new THREE.CylinderGeometry(.15,.2,2,8),trunk,x,-BH+.9,z,false);add(new THREE.IcosahedronGeometry(s,2),leaf,x,-BH+2+s*.8,z)}
 
 /* --- VertX twin-rotor unit (real scale, from the product) --- */
-const blueMat=new THREE.MeshStandardMaterial({color:'#2E9BDB',metalness:.05,roughness:.32,side:THREE.DoubleSide,transparent:true});
-const limeMat=new THREE.MeshStandardMaterial({color:'#B8D432',metalness:.05,roughness:.32,side:THREE.DoubleSide,transparent:true});
+const blueMat=new THREE.MeshStandardMaterial({color:'#1688E0',metalness:.05,roughness:.26,emissive:'#1688E0',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
+const limeMat=new THREE.MeshStandardMaterial({color:'#B4DA14',metalness:.05,roughness:.26,emissive:'#B4DA14',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
 const bladeMats=[blueMat,limeMat];
 const metal=new THREE.MeshStandardMaterial({color:'#CDD4D9',metalness:.85,roughness:.25});
 const canopyMat=new THREE.MeshStandardMaterial({color:'#F7F9FA',roughness:.3});
@@ -384,16 +429,18 @@ const RH=1.25, RMAX=.2225;
 const radiusAt=t=>RMAX*(.42+.58*Math.pow(Math.sin(Math.PI*t),.8));
 const TWIST=Math.PI*1.05, BW=2.2;
 function bladePoint(t,u,b,out){const r=radiusAt(t)*(1-.16*Math.sin(Math.PI*u));const a=b*Math.PI+TWIST*t+u*BW;return out.set(r*Math.cos(a),t*RH,r*Math.sin(a))}
-function bladeGeo(b){const pos=[],idx=[],v=new THREE.Vector3(),NT=120,NU=22;
+function bladeGeo(b,NT=120,NU=22){const pos=[],idx=[],v=new THREE.Vector3();
   for(let i=0;i<=NT;i++)for(let j=0;j<=NU;j++){bladePoint(i/NT,j/NU,b,v);pos.push(v.x,v.y,v.z)}
   for(let i=0;i<NT;i++)for(let j=0;j<NU;j++){const a=i*(NU+1)+j,c=a+NU+1;idx.push(a,c,a+1,a+1,c,c+1)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
 function ribGeo(b,t){const pts=[],v=new THREE.Vector3();for(let j=0;j<=20;j++){bladePoint(t,j/20,b,v);pts.push(v.clone().multiplyScalar(1.014).setY(t*RH))}
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.006,6,false)}
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,.007,4,false)}
 const BLADES=[bladeGeo(0),bladeGeo(1)];
 const RIBS=[0,1].map(b=>[.17,.33,.5,.67,.83].map(t=>ribGeo(b,t)));
 // merged blade+ribs, used by the instanced wind wall
-const PART=[0,1].map(b=>mergeGeometries([BLADES[b].clone().toNonIndexed(),...RIBS[b].map(g=>{const n=g.toNonIndexed();n.deleteAttribute('uv');return n})].map(g=>{g.deleteAttribute('uv');return g})));
+const PART=[0,1].map(b=>{const g=mergeGeometries([bladeGeo(b,34,8),...[.33,.67].map(t=>{const r=ribGeo(b,t);r.deleteAttribute('uv');return r.index?r:r})].map(g=>{g.deleteAttribute('uv');return g.index?g.toNonIndexed():g}));return g});
+const wallBlue=new THREE.MeshStandardMaterial({color:'#1688E0',roughness:.3,side:THREE.DoubleSide,emissive:'#1688E0',emissiveIntensity:0});
+const wallLime=new THREE.MeshStandardMaterial({color:'#B4DA14',roughness:.3,side:THREE.DoubleSide,emissive:'#B4DA14',emissiveIntensity:0});
 const cs=new THREE.Shape(),CW=1.22,CD=.5,CR=.18;
 cs.moveTo(-CW/2+CR,-CD/2);cs.lineTo(CW/2-CR,-CD/2);cs.quadraticCurveTo(CW/2,-CD/2,CW/2,-CD/2+CR);cs.lineTo(CW/2,CD/2-CR);cs.quadraticCurveTo(CW/2,CD/2,CW/2-CR,CD/2);
 cs.lineTo(-CW/2+CR,CD/2);cs.quadraticCurveTo(-CW/2,CD/2,-CW/2,CD/2-CR);cs.lineTo(-CW/2,-CD/2+CR);cs.quadraticCurveTo(-CW/2,-CD/2,-CW/2+CR,-CD/2);
@@ -425,7 +472,7 @@ const PITCH=1.3, TIER=1.75, TIERS=3, WALL_TOP=TIER*(TIERS-1)+1.75;
 const WALLS=[{k0:-14,k1:0},{k0:2,k1:15}];          // column indices; hero sits in wall A, column 0, tier 0
 const slots=[]; WALLS.forEach((w,wi)=>{for(let k=w.k0;k<=w.k1;k++)for(let t=0;t<TIERS;t++){if(k===0&&t===0)continue;slots.push({x:k*PITCH,y:t*TIER,t,wi})}});
 const N=slots.length;
-const inst=[[0,blueMat],[1,limeMat],[0,limeMat],[1,blueMat]].map(([p,m])=>{const im=new THREE.InstancedMesh(PART[p],m,N);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);return im});
+const inst=[[0,wallBlue],[1,wallLime],[0,wallLime],[1,wallBlue]].map(([p,m])=>{const im=new THREE.InstancedMesh(PART[p],m,N);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);return im});
 const genInst=new THREE.InstancedMesh(new THREE.BoxGeometry(.36,.13,.34),genMat,N*2); genInst.castShadow=true; scene.add(genInst);
 const frameGroups=WALLS.map(()=>{const g=new THREE.Group();scene.add(g);return g});
 const beam=new THREE.BoxGeometry(1,1,1);
@@ -459,6 +506,15 @@ const legGeo=new THREE.BoxGeometry(.05,1,.05);
 const legs=new THREE.InstancedMesh(legGeo,metal,ROWS*2*7); k=0;
 for(let r=0;r<ROWS;r++)for(let i=0;i<7;i++)for(const [dz,h] of [[-.9,1.2],[.9,.45]]){m4.compose(V.set(-19+i*31/6,h/2,6+r*3.3+dz),new THREE.Quaternion(),V.clone().set(1,h,1));legs.setMatrixAt(k++,m4)}
 scene.add(legs);
+// sprinkler pipes along the top edge of each row, with spray particles (add-ons beat)
+const pipes=new THREE.Group(); scene.add(pipes);
+for(let r=0;r<ROWS;r++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,31.6,10),new THREE.MeshStandardMaterial({color:'#2C6FB0',roughness:.5}));
+  m.rotation.z=Math.PI/2; m.position.set(-3.5,1.32,6+r*3.3-1.05); pipes.add(m)}
+const SPRAY=mobile()?900:1800, sprPos=new Float32Array(SPRAY*3), sprT=new Float32Array(SPRAY).map(()=>Math.random());
+const sprBase=[...Array(SPRAY)].map((_,i)=>[-19+Math.random()*31,6+(i%ROWS)*3.3-1.05,(Math.random()-.5)*.5]);
+const sprGeo=new THREE.BufferGeometry(); sprGeo.setAttribute('position',new THREE.BufferAttribute(sprPos,3));
+const sprayMat=new THREE.PointsMaterial({color:'#BFE8FF',size:.07,transparent:true,opacity:0,depthWrite:false});
+scene.add(new THREE.Points(sprGeo,sprayMat));
 
 /* --- energy flow: cables from wind walls + solar into the hybrid sync panel, then down to the building's LT panel --- */
 const cab=add(new THREE.BoxGeometry(1.2,1.8,.6),new THREE.MeshStandardMaterial({color:'#E9EDF0',roughness:.4,metalness:.3}),12.6,.9,23.2);
@@ -491,11 +547,12 @@ for(let i=0;i<40;i++){const g=new THREE.BufferGeometry().setFromPoints([new THRE
 
 /* ---------- camera keyframes (one per section) ---------- */
 const KF=[
-  {p:[3.3,1.5,3.9],  t:[-1.05,.95,0]},   // hero: VertX unit
-  {p:[-1.9,1.2,2.4], t:[.1,.85,0]},      // inside VertX
+  {p:[2.15,1.15,2.55],t:[-.58,.92,0]},   // hero: VertX unit, big and bold
+  {p:[-2.0,1.25,2.6], t:[-.15,.85,0]},    // inside VertX
   {p:[3.0,1.8,4.2],  t:[-.9,1.0,0]},     // power curve
   {p:[30,17,46],     t:[-1,1,10]},       // whole roof: walls stack up
   {p:[2.5,2.6,14.5], t:[-3,.6,8]},       // solar close-up
+  {p:[-5,3.4,25.5],  t:[-11,.4,14]},     // add-ons: sprinklers on the rows
   {p:[-30,15,42],    t:[2,-1,14]},       // dusk: energy flow
   {p:[24,7,52],      t:[0,-2,16]},       // bill
   {p:[0,44,64],      t:[0,-2,12]},       // trust, high aerial
@@ -508,7 +565,7 @@ function camAt(s){
   v1.fromArray(a.p).lerp(v2.fromArray(b.p),f);
   camT.fromArray(a.t).lerp(v2.fromArray(b.t),f);
   v1.sub(camT).multiplyScalar(zoom).add(camT);
-  if(zoom>1&&s<1){camT.y-=.6*(1-s)}
+  if(zoom>1&&s<1){camT.y-=.6*(1-s);v1.sub(camT).multiplyScalar(1+.35*(1-s)).add(camT)}
   camera.position.copy(v1); camera.lookAt(camT);
 }
 
@@ -528,15 +585,21 @@ document.querySelectorAll('.card').forEach(c=>io.observe(c));
 
 const band=(s,a,b,fade=.35)=>Math.max(0,Math.min(1,(s-a+fade)/fade,(b-s+fade)/fade));
 const TAGS=[
-  {el:'t0',p:[.5,1.15,0],on:s=>band(s,1,1,.6)},
-  {el:'t1',p:[.46,.1,.17],on:s=>band(s,1,1,.6)},
-  {el:'t2',p:[-.5,.85,0],on:s=>band(s,1,1,.6)},
+  {el:'t0',p:[-.48,1.05,.05],  d:[-210,-10],on:s=>band(s,1,1,.6)},
+  {el:'t7',p:[-.3,1.56,.2],   d:[-230,-120], on:s=>band(s,1,1,.6)},
+  {el:'t2',p:[-.5,.6,0],      d:[-230,90],  on:s=>band(s,1,1,.6)},
+  {el:'t1',p:[.28,.1,.17],    d:[-300,150], on:s=>band(s,1,1,.6)},
   {el:'t3',p:[-12,WALL_TOP+1.4,0],on:s=>band(s,3,3,.3)},
   {el:'t4',p:[-10,1.4,9.3],on:s=>band(s,3,3,.3)},
-  {el:'t5',p:[12.6,1.9,23.2],on:s=>band(s,5,5,.4)},
-  {el:'t6',p:[12.6,-BH+1.9,BZC+BZ/2+1.2],on:s=>band(s,5,5,.4)},
+  {el:'t5',p:[12.6,1.9,23.2],on:s=>band(s,6,6,.4)},
+  {el:'t6',p:[12.6,-BH+1.9,BZC+BZ/2+1.2],on:s=>band(s,6,6,.4)},
 ].map(t=>({...t,el:document.getElementById(t.el),v:new THREE.Vector3(...t.p)}));
-const skyDay=[new THREE.Color('#5EC4EE'),new THREE.Color('#E8F6FC')], skyDusk=[new THREE.Color('#141B3A'),new THREE.Color('#F08A5D')];
+const SVGNS='http://www.w3.org/2000/svg', leadersSvg=document.getElementById('leaders');
+TAGS.forEach(t=>{if(!t.d)return; t.el.classList.toggle('left',t.d[0]<0);
+  t.line=document.createElementNS(SVGNS,'line'); t.ring=document.createElementNS(SVGNS,'circle'); t.dot=document.createElementNS(SVGNS,'circle');
+  t.ring.setAttribute('class','ring'); t.ring.setAttribute('r',7); t.dot.setAttribute('class','dot'); t.dot.setAttribute('r',6);
+  leadersSvg.append(t.line,t.ring,t.dot)});
+const skyDay=[new THREE.Color('#5EC4EE'),new THREE.Color('#E8F6FC')], skyDusk=[new THREE.Color('#04060D'),new THREE.Color('#22203A')];
 const tmp=new THREE.Vector3(), clock=new THREE.Clock(), Q=new THREE.Quaternion(), UP=new THREE.Vector3(0,1,0), SC=new THREE.Vector3(); let angle=0;
 
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
@@ -580,9 +643,17 @@ function frame(){
   blueMat.opacity=limeMat.opacity=1-open*.75; genMat.emissiveIntensity=open*(.6+.3*Math.sin(time*3));
 
   // labels
-  TAGS.forEach(t=>{const o=t.on(S); tmp.copy(t.v).project(camera);
-    t.el.style.left=((tmp.x+1)/2*innerWidth)+'px'; t.el.style.top=((1-tmp.y)/2*innerHeight)+'px';
-    t.el.style.opacity=(mobile()&&t.el.id<'t3')||tmp.z>1?0:o});
+  const sm=mobile()?.45:1;
+  TAGS.forEach(t=>{const o=tmp.copy(t.v).project(camera).z>1?0:t.on(S);
+    const x=(tmp.x+1)/2*innerWidth, y=(1-tmp.y)/2*innerHeight;
+    let lx=x,ly=y;
+    if(t.d){const w=t.el.offsetWidth, left=mobile()?x>innerWidth/2:t.d[0]<0; t.el.classList.toggle('left',left);
+      lx=x+(left?-1:1)*Math.abs(t.d[0])*sm; ly=Math.min(innerHeight-40,Math.max(90,y+t.d[1]*sm));
+      lx=left?Math.max(w+8,lx):Math.min(innerWidth-w-8,lx)}
+    t.el.style.left=lx+'px'; t.el.style.top=ly+'px'; t.el.style.opacity=o;
+    if(t.line){t.line.setAttribute('x1',x);t.line.setAttribute('y1',y);t.line.setAttribute('x2',lx);t.line.setAttribute('y2',ly);
+      for(const c of [t.ring,t.dot]){c.setAttribute('cx',x);c.setAttribute('cy',y)}
+      t.line.style.opacity=t.ring.style.opacity=t.dot.style.opacity=o}});
 
   // curve readout
   const cp=band(S,2,2,.6); cpath.style.strokeDashoffset=L*(1-ramp);
@@ -595,11 +666,20 @@ function frame(){
   panelMat.emissiveIntensity=band(S,4,4,.6)*(.06+.05*Math.sin(time*2));
 
   // day -> dusk (beats 5-6)
-  const dusk=Math.min(band(S,5,6,.7),1);
+  const dusk=Math.min(band(S,6,7,.7),1);
   skyU.top.value.copy(skyDay[0]).lerp(skyDusk[0],dusk); skyU.bot.value.copy(skyDay[1]).lerp(skyDusk[1],dusk);
-  scene.fog.color.copy(skyU.bot.value); sun.intensity=2.6*(1-dusk*.85); hemi.intensity=.75*(1-dusk*.5);
-  scene.environmentIntensity=1-dusk*.6;
-  flowU.time.value=time; flowU.alpha.value=band(S,5,5,.45);
+  scene.fog.color.copy(skyU.bot.value); sun.intensity=2.6*(1-dusk*.95); hemi.intensity=.75*(1-dusk*.78);
+  scene.environmentIntensity=1-dusk*.82;
+  const glow=dusk*(.55+.15*Math.sin(time*2.4)); blueMat.emissiveIntensity=limeMat.emissiveIntensity=wallBlue.emissiveIntensity=wallLime.emissiveIntensity=glow;
+  const solarOut=Math.max(0,1-dusk*1.15), windOut=.62+.12*Math.sin(time*1.3)+.08*Math.sin(time*3.1);
+  mSolar.style.width=(solarOut*90)+'%'; mWind.style.width=(windOut*100)+'%';
+  tSolar.textContent=solarOut<.05?'resting':'generating'; tWind.textContent='generating';
+  // add-ons: sprinkler spray over the solar rows
+  const spr=band(S,5,5,.45); sprayMat.opacity=spr*.85; pipes.visible=S>2.8;
+  if(spr>0){for(let i=0;i<SPRAY;i++){sprT[i]=(sprT[i]+dt*.9)%1;const t=sprT[i],b=sprBase[i];
+    sprPos[i*3]=b[0]+b[2]*t; sprPos[i*3+1]=1.3+1.1*t-1.9*t*t; sprPos[i*3+2]=b[1]+1.9*t}
+    sprGeo.attributes.position.needsUpdate=true}
+  flowU.time.value=time; flowU.alpha.value=band(S,6,6,.45);
 
   clouds.forEach(c=>{c.position.x+=c.userData.v*dt*(reduce?0:1); if(c.position.x>200)c.position.x=-200; if(c.scale.x<6&&c.position.x>7)c.position.x=-7;
     c.material.opacity=c.scale.x<6?.75*(1-Math.min(1,S/2.6)):.75});
