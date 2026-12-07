@@ -120,6 +120,7 @@
   .contact{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
   footer{position:relative;z-index:10;background:#fff;text-align:center;font-size:12.5px;color:var(--muted);padding:30px 16px 40px;line-height:1.7}
 
+  .still main,.still header,.still .tag,.still #leaders,.still #progress,.still footer{display:none!important}
   #progress{position:fixed;left:0;top:0;height:3px;background:var(--grad);z-index:30;width:0}
 
   .m-only{display:none}
@@ -166,9 +167,9 @@
 <main>
   <!-- 0 Hero -->
   <section class="hero" data-beat="0">
-    <h1>Two sources of power. <span class="accent">One roof.</span></h1>
-    <p class="sub m-hide">The VertX vertical-axis wind turbine and Necon solar, engineered to work together on your factory, mall or hospital roof, and to bring your power bill down.</p>
-    <p class="sub m-only">VertX wind + Necon solar on your roof, built to bring your power bill down.</p>
+    <h1>Built around your site, your load and <span class="w">your wind.</span></h1>
+    <p class="sub m-hide">Every plant, cold store and mall is different. We study your location, wind, sun and power use, then build the wind-solar mix that produces the most clean electricity for it.</p>
+    <p class="sub m-only">Every plant, cold store and mall is different. We build the wind-solar mix that fits yours.</p>
     <div class="ctas"><a class="btn" href="#contact">Book a free site assessment</a><a class="btn ghost" href="#vertx">Meet VertX</a></div>
     <p class="scrollhint">Scroll to explore ↓</p>
   </section>
@@ -176,15 +177,14 @@
   <!-- 1 VertX inside -->
   <section class="beat right" id="vertx" data-beat="1">
     <div class="card">
-      <p class="eyebrow">VertX 1000-2VX</p>
-      <h2>Wind from <span class="accent">every direction</span>.</h2>
+      <h2>VertX catches wind from every direction.</h2>
       <p class="m-only">Catches wind from all 360°, with a low-torque axial-flux generator underneath.</p>
       <p class="m-hide">A helical vertical-axis rotor catches wind from all 360°, so it never needs to turn and face it. Underneath it sits a modular, low-torque axial-flux permanent-magnet generator: high torque at low RPM, with little noise or vibration.</p>
       <div class="specs">
         <div class="spec"><b>1,000 W</b><span>rated at 17.5 m/s</span></div>
         <div class="spec"><b>2 m/s</b><span>low-wind start</span></div>
         <div class="spec"><b>180 km/h</b><span>wind withstood</span></div>
-        <div class="spec"><b>35–40 kg</b><span>full system, roof-friendly</span></div>
+        <div class="spec"><b>35–40 kg</b><span>full system, light on structures</span></div>
       </div>
     </div>
   </section>
@@ -192,8 +192,7 @@
   <!-- 2 Power curve -->
   <section class="beat" data-beat="2">
     <div class="card">
-      <p class="eyebrow">Power curve</p>
-      <h2>More wind, <span class="accent">more power</span>.</h2>
+      <h2>More wind, more power.</h2>
       <p class="m-hide">How much power one 1 kW VertX makes as the wind picks up, from a light breeze to a storm.</p>
       <svg id="curve" viewBox="0 0 380 190" role="img" aria-label="VertX power curve: output rises from 140 W at 2.5 m/s to 1,170 W at 18 m/s"></svg>
       <div class="readout">
@@ -207,10 +206,9 @@
   <!-- 3 Roof -->
   <section class="beat right" data-beat="3">
     <div class="card">
-      <p class="eyebrow">The hybrid roof</p>
-      <h2>Stack it. <span class="accent">Sun on top, wind below.</span></h2>
-      <p class="m-only">VertX units stacked three high on the roof edge, solar on top and across the roof.</p>
-      <p class="m-hide">VertX units stack into a wind wall, three tiers high, along the edge of your factory roof. A row of solar modules sits on top of the wall, and more solar rows cover the open roof. More power from the same footprint.</p>
+      <h2>Configuration A: a wind wall on a commercial roof.</h2>
+      <p class="m-only">VertX stacked three high along the parapet, solar on top and across the roof.</p>
+      <p class="m-hide">On an RCC roof, VertX units stack into a wind wall along the parapet, where rooftop wind is strongest. Solar sits on top of the wall and across the open roof. It is one of several ways we fit a site; every configuration is designed around your building, land and wind.</p>
       <div class="specs">
         <div class="spec"><b>3 tiers</b><span>VertX units stacked in one frame</span></div>
         <div class="spec"><b>Solar canopy</b><span>modules on top of the wind wall</span></div>
@@ -223,8 +221,7 @@
   <!-- 4 Solar -->
   <section class="beat" id="solar" data-beat="4">
     <div class="card">
-      <p class="eyebrow">Necon solar modules · assembled in-house</p>
-      <h2>A module for <span class="accent">every roof</span>.</h2>
+      <h2>A module for every site.</h2>
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="true" data-p="0">TOPCon 590</button>
         <button role="tab" aria-selected="false" data-p="1">Mono PERC 550</button>
@@ -238,14 +235,13 @@
   <!-- 5 Add-ons -->
   <section class="beat right" id="addons" data-beat="5">
     <div class="card" style="max-width:520px">
-      <p class="eyebrow">Turnkey add-ons</p>
-      <h2>Built to run <span class="accent">clean and hands-free</span>.</h2>
+      <h2>Built to run clean and hands-free.</h2>
       <p class="m-hide">Every Necon system can be fitted with the extras that keep it producing year after year.</p>
       <div class="addons">
         <div class="addon"><b><i></i>Automatic sprinkler cleaning</b><span>A sprinkler on every panel, with water tank, pump set and timer. Panels are washed automatically for 5 minutes a day.</span></div>
         <div class="addon"><b><i></i>Ceramic anti-scratch coating</b><span>A scratch-proof ceramic layer on every solar panel, so dust and cleaning don't wear the glass.</span></div>
         <div class="addon"><b><i></i>Hybrid sync &amp; power-factor panel</b><span>One control unit synchronises wind and solar with your grid supply and manages power factor.</span></div>
-        <div class="addon"><b><i></i>Mounting structure for your roof</b><span>Extra structure designed for your existing building, with automation built in.</span></div>
+        <div class="addon"><b><i></i>Mounting structure for your site</b><span>Structure designed for your building, shed, land or car park, with automation built in.</span></div>
         <div class="addon"><b><i></i>Supervised installation</b><span>Our engineers supervise installation, synchronisation and testing through commissioning.</span></div>
         <div class="addon"><b><i></i>Generation insurance</b><span>Available: a United India policy that pays out if yearly generation falls short.</span></div>
       </div>
@@ -256,10 +252,9 @@
   <!-- 6 Dusk -->
   <section class="beat right dark" data-beat="6">
     <div class="card">
-      <p class="eyebrow">After sunset</p>
-      <h2>When the sun sets, <span class="accent">the wind keeps working</span>.</h2>
+      <h2>When the sun sets, the wind keeps working.</h2>
       <p class="m-only">After dark, solar rests and VertX keeps generating. The glowing lines show power flowing to your building.</p>
-      <p class="m-hide">Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. The glowing lines show the power path: wind wall and solar rows feed one hybrid sync panel on the roof, which sends the power down to your building's LT panel and straight into your load.</p>
+      <p class="m-hide">Solar does the heavy lifting in daylight. When evening comes, or on a cloudy day, VertX keeps turning. The glowing lines show the power path: wind and solar feed one hybrid sync panel, which sends the power down to your building's LT panel and straight into your load.</p>
       <div class="meters" aria-label="Illustration of generation through the evening">
         <div class="meter"><span>Solar</span><div><i id="mSolar" style="width:90%;background:#4FC3EF"></i></div><em id="tSolar">generating</em></div>
         <div class="meter"><span>VertX wind</span><div><i id="mWind" style="width:70%;background:var(--grad)"></i></div><em id="tWind">generating</em></div>
@@ -270,14 +265,13 @@
   <!-- 6 Bill -->
   <section class="beat dark" data-beat="7">
     <div class="card">
-      <p class="eyebrow">Two ways to buy</p>
-      <h2>Pay an EMI instead of a bill. <span class="accent">Then the power is yours.</span></h2>
+      <h2>Pay an EMI instead of a bill. Then the power is yours.</h2>
       <div class="bars" aria-label="Illustration only">
         <div class="bar">Today's electricity bill<i style="width:100%;background:#E7EEF3"></i></div>
         <div class="bar">Monthly loan EMI, designed to sit at or below it<i style="width:82%;background:var(--grad)"></i></div>
         <div class="bar">After the loan: your own power<i style="width:8%;background:var(--lime)"></i></div>
       </div>
-      <p class="note m-hide">Illustration only. Your proposal is built from your own bills and roof.</p>
+      <p class="note m-hide">Illustration only. Your proposal is built from your own bills and site.</p>
       <div class="ways">
         <div><b>Outright purchase</b>Own it from day one. Claim 40/40/20 accelerated depreciation and GST input credit.</div>
         <div><b>Loan</b>25% down, 5 years. Financing partners include Ecofy, AEREM and Siemens.</div>
@@ -288,8 +282,7 @@
   <!-- 7 Trust + CTA -->
   <section class="beat center" id="contact" data-beat="8">
     <div class="trust"><div class="card">
-      <p class="eyebrow">Why Necon</p>
-      <h2>Built in India, <span class="accent">backed for decades</span>.</h2>
+      <h2>Building India's hybrid power.</h2>
       <div class="stats">
         <div>1.3 GW<small>under execution</small></div>
         <div>6<small>manufacturing facilities</small></div>
@@ -349,6 +342,7 @@ const PANELS=[
   {d:'Mono PERC bifacial, 144-cell (NSTC144MP-550T). Up to 660 W with rear-side gain. IP68, 5400 Pa snow load.',s:[['525–555 Wp','power class'],['21.29%','module efficiency (STC)'],['Bifacial','transparent backsheet'],['12 + 25 yrs','product + power']]},
   {d:'Compact mono PERC half-cut (TST 108 MPH), for rooftops where space and heat matter.',s:[['390–410 Wp','power class'],['20.95%','rated efficiency'],['Half-cut','108 cells'],['12 + 30 yrs','product + performance']]}
 ];
+const STILL=new URLSearchParams(location.search).get('still'); if(STILL)document.documentElement.classList.add('still');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=()=>innerWidth<760;
 
@@ -602,7 +596,7 @@ let S=0;
 function readScroll(){
   const mid=innerHeight*.5; let s=0;
   beats.forEach((el,i)=>{const r=el.getBoundingClientRect(); if(r.top<=mid) s=i+Math.min(1,(mid-r.top)/r.height)-.5});
-  S=Math.max(0,Math.min(KF.length-1,s));
+  S=STILL?+STILL:Math.max(0,Math.min(KF.length-1,s));
   const max=document.documentElement.scrollHeight-innerHeight;
   document.getElementById('progress').style.width=(scrollY/max*100)+'%';
 }
@@ -652,7 +646,7 @@ function frame(){
   hero.userData.rotors.forEach(r=>r.rotor.rotation.y=r.dir*angle);
 
   // stacking: tiers drop into the frame one after another, then the solar canopy lands on top
-  const stack=Math.max(0,Math.min(1,(S-2.35)/1.0));
+  const stack=STILL?1:Math.max(0,Math.min(1,(S-2.35)/1.0));
   frameGroups.forEach(g=>{g.visible=stack>0;g.scale.y=Math.max(.0001,Math.min(1,stack*3))});
   slots.forEach((s,i)=>{
     const p=Math.max(0,Math.min(1,stack*3.6-.35-s.t*.85-(s.x+20)/40*.25)), e=1-Math.pow(1-p,3), drop=(1-e)*3;
@@ -665,7 +659,7 @@ function frame(){
   inst.forEach(im=>im.instanceMatrix.needsUpdate=true); genInst.instanceMatrix.needsUpdate=true;
   const cp_=Math.max(0,Math.min(1,(stack-.82)/.18)), ce=1-Math.pow(1-cp_,3);
   canopies.forEach(g=>{g.visible=cp_>0;g.position.y=(1-ce)*4});
-  const rowsOn=Math.max(0,Math.min(1,(S-2.5)/.8)); rowsIM.visible=legs.visible=rowsOn>0;
+  const rowsOn=STILL?1:Math.max(0,Math.min(1,(S-2.5)/.8)); rowsIM.visible=legs.visible=rowsOn>0;
   rowsIM.position.y=legs.position.y=(1-rowsOn)*-1.4;
 
   // open-up beat on the hero unit
@@ -700,7 +694,8 @@ function frame(){
   skyU.top.value.copy(skyDay[0]).lerp(skyDusk[0],dusk); skyU.bot.value.copy(skyDay[1]).lerp(skyDusk[1],dusk);
   scene.fog.color.copy(skyU.bot.value); sun.intensity=2.6*(1-dusk*.95); hemi.intensity=.75*(1-dusk*.78);
   scene.environmentIntensity=1-dusk*.82;
-  const glow=dusk*(.55+.15*Math.sin(time*2.4)); blueMat.emissiveIntensity=limeMat.emissiveIntensity=wallBlue.emissiveIntensity=wallLime.emissiveIntensity=glow;
+  renderer.toneMappingExposure=1.05-dusk*.62;
+  const glow=dusk*(1.4+.3*Math.sin(time*2.4)); blueMat.emissiveIntensity=limeMat.emissiveIntensity=wallBlue.emissiveIntensity=wallLime.emissiveIntensity=glow;
   const solarOut=Math.max(0,1-dusk*1.15), windOut=.62+.12*Math.sin(time*1.3)+.08*Math.sin(time*3.1);
   mSolar.style.width=(solarOut*90)+'%'; mWind.style.width=(windOut*100)+'%';
   tSolar.textContent=solarOut<.05?'resting':'generating'; tWind.textContent='generating';
