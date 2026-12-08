@@ -250,7 +250,7 @@
   </section>
 
   <!-- 6 Dusk -->
-  <section class="beat right dark" data-beat="6">
+  <section class="beat dark" data-beat="6">
     <div class="card">
       <h2>When the sun sets, the wind keeps working.</h2>
       <p class="m-only">After dark, solar rests and VertX keeps generating. The glowing lines show power flowing to your building.</p>
@@ -440,16 +440,18 @@ for(let i=0;i<60;i++){const x=(rnd()-.5)*140,z=BZC+BZ/2+6+rnd()*4+(i%2?16:0); if
   add(new THREE.CylinderGeometry(.15,.2,2,8),trunk,x,-BH+.9,z,false);add(new THREE.IcosahedronGeometry(s,2),leaf,x,-BH+2+s*.8,z)}
 
 /* --- VertX twin-rotor unit (real scale, from the product) --- */
-const blueMat=new THREE.MeshStandardMaterial({color:'#1688E0',metalness:.05,roughness:.26,emissive:'#1688E0',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
-const limeMat=new THREE.MeshStandardMaterial({color:'#B4DA14',metalness:.05,roughness:.26,emissive:'#B4DA14',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
+const blueMat=new THREE.MeshStandardMaterial({color:'#2E86CF',metalness:.05,roughness:.26,emissive:'#2E86CF',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
+const limeMat=new THREE.MeshStandardMaterial({color:'#F2CF1D',metalness:.05,roughness:.26,emissive:'#F2CF1D',emissiveIntensity:0,side:THREE.DoubleSide,transparent:true});
 const bladeMats=[blueMat,limeMat];
 const metal=new THREE.MeshStandardMaterial({color:'#CDD4D9',metalness:.85,roughness:.25});
 const canopyMat=new THREE.MeshStandardMaterial({color:'#F7F9FA',roughness:.3});
 const genMat=new THREE.MeshStandardMaterial({color:'#BCC4CA',metalness:.6,roughness:.3,emissive:'#C4D82E',emissiveIntensity:0});
 const RH=1.25, RMAX=.2225;
-const radiusAt=t=>RMAX*(.42+.58*Math.pow(Math.sin(Math.PI*t),.8));
-const TWIST=Math.PI*1.05, BW=2.2;
-function bladePoint(t,u,b,out){const r=radiusAt(t)*(1-.16*Math.sin(Math.PI*u));const a=b*Math.PI+TWIST*t+u*BW;return out.set(r*Math.cos(a),t*RH,r*Math.sin(a))}
+const radiusAt=t=>RMAX;
+const TWIST=Math.PI, BW=Math.PI;
+// real VertX blade: two half-cylinder scoops (S cross-section) twisted 180° along the height
+function bladePoint(t,u,b,out){const R=radiusAt(t), a0=b*Math.PI+TWIST*t, cx=R/2*Math.cos(a0), cz=R/2*Math.sin(a0), th=a0+Math.PI+u*BW;
+  return out.set(cx+R/2*Math.cos(th),t*RH,cz+R/2*Math.sin(th))}
 function bladeGeo(b,NT=120,NU=22){const pos=[],idx=[],v=new THREE.Vector3();
   for(let i=0;i<=NT;i++)for(let j=0;j<=NU;j++){bladePoint(i/NT,j/NU,b,v);pos.push(v.x,v.y,v.z)}
   for(let i=0;i<NT;i++)for(let j=0;j<NU;j++){const a=i*(NU+1)+j,c=a+NU+1;idx.push(a,c,a+1,a+1,c,c+1)}
@@ -460,8 +462,8 @@ const BLADES=[bladeGeo(0),bladeGeo(1)];
 const RIBS=[0,1].map(b=>[.17,.33,.5,.67,.83].map(t=>ribGeo(b,t)));
 // merged blade+ribs, used by the instanced wind wall
 const PART=[0,1].map(b=>{const g=mergeGeometries([bladeGeo(b,34,8),...[.33,.67].map(t=>{const r=ribGeo(b,t);r.deleteAttribute('uv');return r.index?r:r})].map(g=>{g.deleteAttribute('uv');return g.index?g.toNonIndexed():g}));return g});
-const wallBlue=new THREE.MeshStandardMaterial({color:'#1688E0',roughness:.3,side:THREE.DoubleSide,emissive:'#1688E0',emissiveIntensity:0});
-const wallLime=new THREE.MeshStandardMaterial({color:'#B4DA14',roughness:.3,side:THREE.DoubleSide,emissive:'#B4DA14',emissiveIntensity:0});
+const wallBlue=new THREE.MeshStandardMaterial({color:'#2E86CF',roughness:.3,side:THREE.DoubleSide,emissive:'#2E86CF',emissiveIntensity:0});
+const wallLime=new THREE.MeshStandardMaterial({color:'#F2CF1D',roughness:.3,side:THREE.DoubleSide,emissive:'#F2CF1D',emissiveIntensity:0});
 const cs=new THREE.Shape(),CW=1.22,CD=.5,CR=.18;
 cs.moveTo(-CW/2+CR,-CD/2);cs.lineTo(CW/2-CR,-CD/2);cs.quadraticCurveTo(CW/2,-CD/2,CW/2,-CD/2+CR);cs.lineTo(CW/2,CD/2-CR);cs.quadraticCurveTo(CW/2,CD/2,CW/2-CR,CD/2);
 cs.lineTo(-CW/2+CR,CD/2);cs.quadraticCurveTo(-CW/2,CD/2,-CW/2,CD/2-CR);cs.lineTo(-CW/2,-CD/2+CR);cs.quadraticCurveTo(-CW/2,-CD/2,-CW/2+CR,-CD/2);
