@@ -51,6 +51,11 @@
   .hero .ctas{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
   .scrollhint{margin-top:34px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#25445A;opacity:.7}
 
+  .card.wide{max-width:640px}
+  .specs.s4{grid-template-columns:repeat(4,1fr)} .specs.s4 .spec b{font-size:16px} .specs.s4 .spec span{font-size:11.5px}
+  .grid3 li b{display:block;color:#0E2233;font-size:13px}
+  .grid3 li{margin-bottom:6px}
+  .grid3 > div{background:#fff!important;border:1.5px solid #CFE3EE!important;box-shadow:0 6px 18px rgba(14,34,51,.08)}
   .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
   .spec{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .spec b{display:block;font-family:Sora;font-size:20px}
@@ -125,6 +130,7 @@
 
   .m-only{display:none}
   @media (max-width:760px){
+    .specs.s4{grid-template-columns:1fr 1fr} .specs.s4 .spec:nth-child(n+5){display:none}
     .m-hide{display:none!important} .m-only{display:block}
     .beat,.beat.right,.beat.center{min-height:100vh;align-items:flex-end;justify-content:center;padding:0 12px 14px}
     .card{width:100%;max-width:none!important;padding:16px 18px;border-radius:18px}
@@ -149,7 +155,12 @@
     header img{height:32px}
     .beat,.beat.right{justify-content:center;align-items:flex-end;padding-bottom:28px}
     .card{padding:22px}
-    .grid3{grid-template-columns:1fr}
+    .grid3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -22px 0;padding:0 22px 4px;scrollbar-width:none}
+    .grid3>div{flex:0 0 84%;scroll-snap-align:center}
+    .grid3{align-items:flex-start}
+    #contact{align-items:flex-start!important;padding-top:84px!important}
+    header{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
     .hide-m{display:none}
   }
   @media (prefers-reduced-motion:reduce){.card{transition:none}.bar i{transition:none}html{scroll-behavior:auto}}
@@ -168,29 +179,47 @@
   <!-- 0 Hero -->
   <section class="hero" data-beat="0">
     <h1>Built around your site, your load and <span class="w">your wind.</span></h1>
-    <p class="sub m-hide">Every plant, cold store and mall is different. We study your location, wind, sun and power use, then build the wind-solar mix that produces the most clean electricity for it.</p>
-    <p class="sub m-only">Every plant, cold store and mall is different. We build the wind-solar mix that fits yours.</p>
+    <p class="sub m-hide">Every site is different. We study yours, then build the wind-solar mix that makes the most clean power from it.</p>
+    <p class="sub m-only">Every site is different. We study yours, then build the mix that makes the most clean power from it.</p>
     <div class="ctas"><a class="btn" href="#contact">Book a free site assessment</a><a class="btn ghost" href="#vertx">Meet VertX</a></div>
     <p class="scrollhint">Scroll to explore ↓</p>
   </section>
 
-  <!-- 1 VertX inside -->
+  <!-- 1 Inside VertX -->
   <section class="beat right" id="vertx" data-beat="1">
-    <div class="card">
-      <h2>VertX catches wind from every direction.</h2>
-      <p class="m-only">Catches wind from all 360°, with a low-torque axial-flux generator underneath.</p>
-      <p class="m-hide">A helical vertical-axis rotor catches wind from all 360°, so it never needs to turn and face it. Underneath it sits a modular, low-torque axial-flux permanent-magnet generator: high torque at low RPM, with little noise or vibration.</p>
-      <div class="specs">
+    <div class="card wide">
+      <h2>Inside VertX.</h2>
+      <p class="m-only">Two GFRP rotors, a 3 kg PCB generator and a weatherproof canopy, in a 1.5 m unit.</p>
+      <p class="m-hide">Two twisted Savonius rotors in glass-fibre (GFRP) turn a PCB axial-flux generator under the canopy. A conventional 500 W generator is wound with copper and weighs about 25 kg. Ours uses printed circuit boards and weighs about 3 kg. That low weight is what lets VertX units stack on top of each other.</p>
+      <div class="specs s4">
+        <div class="spec"><b>1.5 × 1.2 × 0.5 m</b><span>height × width × depth, full unit</span></div>
+        <div class="spec"><b>35–40 kg</b><span>complete 1 kW system</span></div>
+        <div class="spec"><b>~3 kg</b><span>PCB generator, vs ~25 kg copper-wound</span></div>
+        <div class="spec"><b>GFRP</b><span>blades, ~4 kg per rotor</span></div>
+        <div class="spec"><b>450 × 1,250 mm</b><span>each rotor, diameter × height</span></div>
         <div class="spec"><b>1,000 W</b><span>rated at 17.5 m/s</span></div>
-        <div class="spec"><b>2 m/s</b><span>low-wind start</span></div>
-        <div class="spec"><b>180 km/h</b><span>wind withstood</span></div>
-        <div class="spec"><b>35–40 kg</b><span>full system, light on structures</span></div>
+        <div class="spec"><b>1.5 m/s</b><span>starts turning in light wind</span></div>
+        <div class="spec"><b>180 °C</b><span>PCB heat tolerance</span></div>
+      </div>
+      <p class="note m-hide">In storms, an electronic dump load brakes the rotor; it withstands 180 km/h. Every unit is tested in our in-house wind tunnel and generator test rig.</p>
+    </div>
+  </section>
+
+  <!-- 2 Omnidirectional -->
+  <section class="beat" data-beat="2">
+    <div class="card">
+      <h2>Wind from any direction. No turning needed.</h2>
+      <p class="m-only">A conventional turbine only works when it faces the wind. VertX catches it from all 360°, so every gust counts.</p>
+      <p class="m-hide">A conventional propeller turbine only generates when its blades face straight into the wind. Big ones use motors to swing the head around, small ones a tail fin, and output drops every time the wind shifts. VertX is vertical-axis: wind from any of 360° turns it straight away. On a rooftop, where wind swirls around buildings, every gust counts.</p>
+      <div class="specs">
+        <div class="spec"><b>360°</b><span>wind capture, no yaw motor</span></div>
+        <div class="spec"><b>1.5 m/s</b><span>start-up; tower turbines generate from 3–4 m/s</span></div>
       </div>
     </div>
   </section>
 
   <!-- 2 Power curve -->
-  <section class="beat" data-beat="2">
+  <section class="beat" data-beat="3">
     <div class="card">
       <h2>More wind, more power.</h2>
       <p class="m-hide">How much power one 1 kW VertX makes as the wind picks up, from a light breeze to a storm.</p>
@@ -204,7 +233,7 @@
   </section>
 
   <!-- 3 Roof -->
-  <section class="beat right" data-beat="3">
+  <section class="beat right" data-beat="4">
     <div class="card">
       <h2>Configuration A: a wind wall on a commercial roof.</h2>
       <p class="m-only">VertX stacked three high along the parapet, solar on top and across the roof.</p>
@@ -218,8 +247,38 @@
     </div>
   </section>
 
+  <!-- 5 Redundancy -->
+  <section class="beat" data-beat="5">
+    <div class="card">
+      <h2>One unit stops. The rest keep going.</h2>
+      <p class="m-only">A wind wall is hundreds of small turbines. If 10% are down, 90% still generate.</p>
+      <p class="m-hide">A 1 MW tower turbine is one machine: one fault, one gearbox failure or one service visit, and the whole megawatt stops. A Necon wind wall is made of many 1 kW units. If one in ten is down, the other nine keep generating, and a failed unit is swapped by hand in an afternoon, with no crane.</p>
+      <div class="bars" aria-label="Output when units fail">
+        <div class="bar">Necon wind wall, 10% of units down: <b id="okPct">90%</b> still generating<i id="okBar" style="width:90%;background:var(--grad)"></i></div>
+        <div class="bar">One 1 MW tower turbine with one fault: 0%<i style="width:1.5%;background:#C9D2D9"></i></div>
+      </div>
+      <div class="specs">
+        <div class="spec"><b>35–40 kg</b><span>per unit, vs 50–65 t for a 2 MW turbine's nacelle alone</span></div>
+        <div class="spec"><b>No crane</b><span>carried up and fitted by hand</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Footprint -->
+  <section class="beat right" data-beat="6">
+    <div class="card">
+      <h2>1 kW of wind takes a fraction of the floor.</h2>
+      <p class="m-only">1 kW of solar needs about 4.7 m² of panel. 1 kW of VertX stands on about 0.6 m², and stacks.</p>
+      <p class="m-hide">Two 550 W solar modules make about 1 kW and cover about 4.7 m² of roof, before spacing between rows. A 1 kW VertX unit stands on about 0.6 m², and stacks upward along a parapet or wall. That's why we use both: solar across the open roof, wind along its edges.</p>
+      <div class="specs">
+        <div class="spec"><b>~4.7 m²</b><span>1 kW of solar panels</span></div>
+        <div class="spec"><b>~0.6 m²</b><span>1 kW VertX, and it stacks</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4 Solar -->
-  <section class="beat" id="solar" data-beat="4">
+  <section class="beat" id="solar" data-beat="7">
     <div class="card">
       <h2>A module for every site.</h2>
       <div class="tabs" role="tablist">
@@ -233,7 +292,7 @@
   </section>
 
   <!-- 5 Add-ons -->
-  <section class="beat right" id="addons" data-beat="5">
+  <section class="beat right" id="addons" data-beat="8">
     <div class="card" style="max-width:520px">
       <h2>Built to run clean and hands-free.</h2>
       <p class="m-hide">Every Necon system can be fitted with the extras that keep it producing year after year.</p>
@@ -250,7 +309,7 @@
   </section>
 
   <!-- 6 Dusk -->
-  <section class="beat dark" data-beat="6">
+  <section class="beat dark" data-beat="9">
     <div class="card">
       <h2>When the sun sets, the wind keeps working.</h2>
       <p class="m-only">After dark, solar rests and VertX keeps generating. The glowing lines show power flowing to your building.</p>
@@ -263,7 +322,7 @@
   </section>
 
   <!-- 6 Bill -->
-  <section class="beat dark" data-beat="7">
+  <section class="beat dark" data-beat="10">
     <div class="card">
       <h2>Pay an EMI instead of a bill. Then the power is yours.</h2>
       <div class="bars" aria-label="Illustration only">
@@ -280,7 +339,7 @@
   </section>
 
   <!-- 7 Trust + CTA -->
-  <section class="beat center" id="contact" data-beat="8">
+  <section class="beat center" id="contact" data-beat="11">
     <div class="trust"><div class="card">
       <h2>Building India's hybrid power.</h2>
       <div class="stats">
@@ -295,15 +354,18 @@
           <li>Solar: 12 yrs product, 25–30 yrs performance by model</li>
           <li>Inverter: 10 yrs manufacturer warranty</li></ul></div>
         <div><h3>Certified</h3><ul>
-          <li>IEC 61400-2:2013 (UQ-2026042831)</li>
-          <li>IEC 61400-12-1 · CE</li>
-          <li>IS 14286 · IEC 61730</li>
-          <li>ISO 9001 · 14001 · 45001</li></ul></div>
+          <li><b>IEC 61400-2</b> Small wind turbine safety and design (UQ-2026042831)</li>
+          <li><b>IEC 61400-12-1</b> Power output measured to the international method</li>
+          <li><b>CE</b> Meets European safety, health and environmental rules</li>
+          <li><b>IS 14286</b> Solar module design qualified to the Indian standard</li>
+          <li><b>IEC 61730</b> Solar module electrical and mechanical safety</li>
+          <li><b>ISO 9001 · 14001 · 45001</b> Quality, environment and workplace safety</li></ul></div>
         <div><h3>Recognised</h3><ul>
           <li>Top 10 EPC in C&amp;I Solar, FY2026 (ecofy)</li>
           <li>VertX made in Sanand, Gujarat (100 MW/yr)</li>
           <li>200 MW Ghaziabad plant from 2027 with Central Electronics Ltd</li></ul></div>
       </div>
+      <p class="swipe m-only">Swipe for warranties, certificates and awards →</p>
       <div class="contact">
         <a class="btn" href="mailto:rohan.jaiswal@necon.in?subject=Free%20site%20assessment">Book a free site assessment</a>
         <a class="btn ghost" href="tel:+918851001041">+91 88510 01041</a>
@@ -320,10 +382,14 @@
 </footer>
 
 <svg id="leaders" aria-hidden="true"></svg>
-<div class="tag" id="t0">Twin helical rotors<small>catch wind from all 360°</small></div>
-<div class="tag" id="t1">Axial-flux PM generator<small>high torque at low RPM</small></div>
-<div class="tag" id="t2">445 mm Ø × 1,250 mm<small>each rotor</small></div>
-<div class="tag" id="t7">Weatherproof canopy<small>aluminium frame, 35–40 kg</small></div>
+<div class="tag" id="t0">GFRP Savonius rotors<small>~4 kg each, twisted for smooth spin</small></div>
+<div class="tag" id="t1">PCB axial-flux generator<small>~3 kg, 2 PCBs each, works at low torque</small></div>
+<div class="tag" id="t2">450 mm Ø × 1,250 mm<small>each rotor</small></div>
+<div class="tag" id="t7">Weatherproof canopy<small>aluminium frame; full unit 35–40 kg</small></div>
+<div class="tag" id="t8">1.5 m tall<small>1.2 m wide · 0.5 m deep</small></div>
+<div class="tag plain" id="t9">1 kW solar: 2 modules, ~4.7 m²</div>
+<div class="tag plain" id="t10">1 kW VertX: ~0.6 m²</div>
+<div class="tag plain" id="t11">Unit down for service · the rest keep generating</div>
 <div class="tag plain" id="t3">Wind wall: VertX units stacked 3 high · solar canopy on top</div>
 <div class="tag plain" id="t4">Rooftop solar rows</div>
 <div class="tag plain" id="t5">Hybrid sync panel: wind + solar combined</div>
@@ -472,31 +538,49 @@ const logoTex=new THREE.TextureLoader().load('assets/necon-logo-full.jpg');logoT
 const LOGO=new THREE.MeshBasicMaterial({map:logoTex,transparent:true,opacity:.95});
 const box=(w,h,d,m,x,y,z,p)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,true,p);
 function makeTurbine(){
-  const t=new THREE.Group(), rotors=[], BASE=.2;
+  const t=new THREE.Group(), rotors=[], gens=[], BASE=.1;
   [-.28,.28].forEach((x,k)=>{const rotor=new THREE.Group();
     for(let b=0;b<2;b++){const m=new THREE.Mesh(BLADES[b],bladeMats[(b+k)%2]);m.castShadow=true;rotor.add(m);
       RIBS[b].forEach(g=>rotor.add(new THREE.Mesh(g,bladeMats[(b+k)%2])))}
     for(const y of [0,RH]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.02,32),metal);c.position.y=y;rotor.add(c)}
     rotor.position.set(x,BASE,0); t.add(rotor); rotors.push({rotor,dir:k?-1:1});
-    box(.36,.13,.34,genMat,x,.09,0,t);
+    gens.push(box(.34,.09,.32,genMat,x,BASE+RH+.055,0,t)); box(.12,.06,.12,metal,x,BASE-.03,0,t);
   });
   box(1.1,.03,.06,metal,0,.04,0,t);
-  const top=BASE+RH+.05;
+  const top=BASE+RH+.12;
   for(const x of [-.58,.58])for(const z of [-.2,.2]) box(.04,top+.04,.04,metal,x,(top+.04)/2,z,t);
   for(const x of [-.58,.58]){const br=box(.025,.9,.025,metal,x,top/2,0,t);br.rotation.x=.5}
-  add(CANOPY,canopyMat,0,top,0,true,t);
+  const cn=add(CANOPY,canopyMat,0,top,0,true,t);
   const lg=new THREE.Mesh(new THREE.PlaneGeometry(.55,.16),LOGO);lg.rotation.x=-Math.PI/2;lg.position.set(0,top+.122,0);t.add(lg);
   const lf=new THREE.Mesh(new THREE.PlaneGeometry(.42,.12),LOGO);lf.position.set(0,top+.06,CD/2+.03);t.add(lf);
-  t.userData={rotors}; return t}
+  t.userData={rotors,gens,top:[cn,lg,lf].map(m=>({m,y:m.position.y}))}; return t}
 const hero=makeTurbine(); scene.add(hero);
+// omnidirectional beat: wind arrows that swing around the unit + a 360° ring
+const PANEL_GEO_LATER=()=>new THREE.BoxGeometry(1.134,.04,2.278);
+const omni=new THREE.Group(); scene.add(omni); omni.position.set(0,0,0);
+const arrowMat=new THREE.MeshBasicMaterial({color:'#4FC3EF',transparent:true,opacity:0,depthWrite:false});
+const ringMat=new THREE.MeshBasicMaterial({color:'#C4D82E',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
+const ring=new THREE.Mesh(new THREE.RingGeometry(1.25,1.33,96),ringMat); ring.rotation.x=-Math.PI/2; ring.position.y=.02; omni.add(ring);
+const arrows=new THREE.Group(); omni.add(arrows);
+[[-.45,.45],[0,.95],[.45,.6],[-.2,1.3],[.25,.25]].forEach(([z,y])=>{const a=new THREE.Group();
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.9,8),arrowMat); sh.rotation.z=Math.PI/2; a.add(sh);
+  const hd=new THREE.Mesh(new THREE.ConeGeometry(.06,.16,12),arrowMat); hd.rotation.z=-Math.PI/2; hd.position.x=.52; a.add(hd);
+  a.position.set(-1.9,y,z); a.userData.x0=-1.9; arrows.add(a)});
+// footprint beat: 1 kW of solar (2 modules) next to 1 kW of VertX, on the free roof corner
+const FPX=17.2, FPZ=12, fp=new THREE.Group(); fp.position.set(FPX,0,FPZ); scene.add(fp);
+const fpSolar=new THREE.Group(); fpSolar.position.x=-1.9; fp.add(fpSolar);
+const outline=(w,d,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.45,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.015;return m};
+fpSolar.add(outline(2.4,2.4,'#4FC3EF'));
+const fpWind=makeTurbine(); fpWind.position.x=1.6; fp.add(fpWind); fpWind.add(outline(1.22,.5,'#C4D82E'));
 
 /* --- wind walls: VertX units stacked 3 high, solar canopy on top (as installed) --- */
 const PITCH=1.3, TIER=1.75, TIERS=3, WALL_TOP=TIER*(TIERS-1)+1.75;
 const WALLS=[{k0:-14,k1:0},{k0:2,k1:15}];          // column indices; hero sits in wall A, column 0, tier 0
 const slots=[]; WALLS.forEach((w,wi)=>{for(let k=w.k0;k<=w.k1;k++)for(let t=0;t<TIERS;t++){if(k===0&&t===0)continue;slots.push({x:k*PITCH,y:t*TIER,t,wi})}});
 const N=slots.length;
-const inst=[[0,wallBlue],[1,wallLime],[0,wallLime],[1,wallBlue]].map(([p,m])=>{const im=new THREE.InstancedMesh(PART[p],m,N);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);return im});
-const genInst=new THREE.InstancedMesh(new THREE.BoxGeometry(.36,.13,.34),genMat,N*2); genInst.castShadow=true; scene.add(genInst);
+const inst=[[0,wallBlue],[1,wallLime],[0,wallLime],[1,wallBlue]].map(([p,m])=>{const im=new THREE.InstancedMesh(PART[p],m,N);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);scene.add(im);return im});
+const FAIL=new Set(slots.map((s,i)=>i).filter(i=>slots[i].wi===0&&(i*7)%10===3)); let failOn=false, failShown=-1;
+const genInst=new THREE.InstancedMesh(new THREE.BoxGeometry(.34,.09,.32),genMat,N*2); genInst.castShadow=true; scene.add(genInst);
 const frameGroups=WALLS.map(()=>{const g=new THREE.Group();scene.add(g);return g});
 const beam=new THREE.BoxGeometry(1,1,1);
 WALLS.forEach((w,wi)=>{const g=frameGroups[wi], x0=w.k0*PITCH-PITCH/2, x1=w.k1*PITCH+PITCH/2, L=x1-x0, cx=(x0+x1)/2;
@@ -512,6 +596,7 @@ const cellTex=canvasTex(256,512,(x,w,h)=>{x.fillStyle='#C9D0D6';x.fillRect(0,0,w
   for(let j=1;j<12;j++){x.beginPath();x.moveTo(6,6+j*(h-12)/12);x.lineTo(w-6,6+j*(h-12)/12);x.stroke()}x.fillStyle=g;x.fillRect(6,6,w-12,h-12)});
 const panelMat=new THREE.MeshStandardMaterial({map:cellTex,metalness:.4,roughness:.12,emissive:'#4FC3EF',emissiveIntensity:0,envMapIntensity:1.3});
 const PANEL=new THREE.BoxGeometry(1.134,.04,2.278), TILT=new THREE.Quaternion().setFromEuler(new THREE.Euler(.26,0,0));
+[-.585,.585].forEach(x=>{const m=new THREE.Mesh(PANEL_GEO_LATER(),panelMat); m.position.set(x,.32,0); m.rotation.x=.12; m.castShadow=true; fpSolar.add(m)});
 const m4=new THREE.Matrix4(), V=new THREE.Vector3(), ONE=new THREE.Vector3(1,1,1);
 // canopy on each wall
 const canopies=WALLS.map(w=>{const n=w.k1-w.k0+1, cols=Math.floor(n*PITCH/1.16), x0=w.k0*PITCH-PITCH/2+.58+(n*PITCH-cols*1.16)/2;
@@ -570,15 +655,18 @@ for(let i=0;i<40;i++){const g=new THREE.BufferGeometry().setFromPoints([new THRE
 
 /* ---------- camera keyframes (one per section) ---------- */
 const KF=[
-  {p:[2.15,1.15,2.55],t:[-.58,.92,0]},   // hero: VertX unit, big and bold
-  {p:[-2.0,1.25,2.6], t:[-.15,.85,0]},    // inside VertX
-  {p:[3.0,1.8,4.2],  t:[-.9,1.0,0]},     // power curve
-  {p:[30,17,46],     t:[-1,1,10]},       // whole roof: walls stack up
-  {p:[2.5,2.6,14.5], t:[-3,.6,8]},       // solar close-up
-  {p:[-5,3.4,25.5],  t:[-11,.4,14]},     // add-ons: sprinklers on the rows
-  {p:[-30,15,42],    t:[2,-1,14]},       // dusk: energy flow
-  {p:[24,7,52],      t:[0,-2,16]},       // bill
-  {p:[0,44,64],      t:[0,-2,12]},       // trust, high aerial
+  {p:[2.15,1.15,2.55],t:[-.58,.92,0]},   // 0 hero: VertX unit, big and bold
+  {p:[-1.5,1.75,4.4], t:[.8,1.05,0], mt:[0,1.05,0]},     // 1 inside VertX: exploded view
+  {p:[1.9,3.0,3.8],  t:[-.35,.8,0]},       // 2 omnidirectional: from above
+  {p:[3.0,1.8,4.2],  t:[-.9,1.0,0]},      // 3 power curve
+  {p:[30,17,46],     t:[-1,1,10]},        // 4 whole roof: walls stack up
+  {p:[-1.5,4.6,15.5], t:[-6.5,2.5,0]},       // 5 one unit stops: wall A front
+  {p:[23.6,3.7,17.2],t:[18.7,.8,11.8], mt:[17.2,.8,11.8]},   // 6 1 kW footprint
+  {p:[2.5,2.6,14.5], t:[-3,.6,8]},        // 7 solar close-up
+  {p:[-5,3.4,25.5],  t:[-11,.4,14]},      // 8 add-ons: sprinklers on the rows
+  {p:[-30,15,42],    t:[2,-1,14]},        // 9 dusk: energy flow
+  {p:[24,7,52],      t:[0,-2,16]},        // 10 bill
+  {p:[0,44,64],      t:[0,-2,12]},        // 11 trust, high aerial
 ];
 const v1=new THREE.Vector3(),v2=new THREE.Vector3(),camT=new THREE.Vector3();
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -586,9 +674,9 @@ function camAt(s){
   const i=Math.min(Math.floor(s),KF.length-2), f=reduce?Math.round(s-i):ease(Math.min(Math.max(s-i,0),1));
   const a=KF[i],b=KF[i+1], zoom=innerWidth/innerHeight<.9?1.55:1;
   v1.fromArray(a.p).lerp(v2.fromArray(b.p),f);
-  camT.fromArray(a.t).lerp(v2.fromArray(b.t),f);
+  const m_=zoom>1; camT.fromArray(m_&&a.mt||a.t).lerp(v2.fromArray(m_&&b.mt||b.t),f);
   v1.sub(camT).multiplyScalar(zoom).add(camT);
-  if(zoom>1&&s<2.6){v1.sub(camT).multiplyScalar(1+.3*Math.min(1,2.6-s)).add(camT)}
+  if(zoom>1&&s<3.6){v1.sub(camT).multiplyScalar(1+.3*Math.min(1,3.6-s)).add(camT)}
   camera.position.copy(v1); camera.lookAt(camT);
 }
 
@@ -608,15 +696,20 @@ document.querySelectorAll('.card').forEach(c=>io.observe(c));
 
 const band=(s,a,b,fade=.35)=>Math.max(0,Math.min(1,(s-a+fade)/fade,(b-s+fade)/fade));
 const TAGS=[
-  {el:'t0',p:[-.48,1.05,.05],  d:[-210,-10],on:s=>band(s,1,1,.6)},
-  {el:'t7',p:[-.3,1.56,.2],   d:[-230,-120], on:s=>band(s,1,1,.6)},
-  {el:'t2',p:[-.5,.6,0],      d:[-230,90],  on:s=>band(s,1,1,.6)},
-  {el:'t1',p:[.28,.1,.17],    d:[-300,150], on:s=>band(s,1,1,.6)},
-  {el:'t3',p:[-12,WALL_TOP+1.4,0],on:s=>band(s,3,3,.3)},
-  {el:'t4',p:[-10,1.4,9.3],on:s=>band(s,3,3,.3)},
-  {el:'t5',p:[12.6,1.9,23.2],on:s=>band(s,6,6,.4)},
-  {el:'t6',p:[12.6,-BH+1.9,BZC+BZ/2+1.2],on:s=>band(s,6,6,.4)},
+  {el:'t0',p:[-.62,.9,.05],  d:[-200,50],on:s=>band(s,1,1,.6)},
+  {el:'t7',p:[-.3,2.0,.2],   d:[-200,-110], on:s=>band(s,1,1,.6)},
+  {el:'t2',p:[-.5,.3,0],     d:[-220,110],  on:s=>band(s,1,1,.6)},
+  {el:'t1',p:[-.28,1.65,.17],  d:[-280,-20], on:s=>band(s,1,1,.6)},
+  {el:'t8',p:[.62,1.95,.2],   d:[150,-80], on:s=>mobile()?0:band(s,1,1,.6)},
+  {el:'t3',p:[-12,WALL_TOP+1.4,0],on:s=>band(s,4,4,.3)},
+  {el:'t4',p:[-10,1.4,9.3],on:s=>band(s,4,4,.3)},
+  {el:'t11',p:[0,0,0],on:s=>band(s,5,5,.35)},
+  {el:'t9',p:[FPX-1.9,1.1,FPZ],on:s=>band(s,6,6,.35)},
+  {el:'t10',p:[FPX+1.6,2.1,FPZ],on:s=>band(s,6,6,.35)},
+  {el:'t5',p:[12.6,1.9,23.2],on:s=>band(s,9,9,.4)},
+  {el:'t6',p:[12.6,-BH+1.9,BZC+BZ/2+1.2],on:s=>band(s,9,9,.4)},
 ].map(t=>({...t,el:document.getElementById(t.el),v:new THREE.Vector3(...t.p)}));
+{const fs=slots[[...FAIL].sort((a,b)=>Math.abs(slots[a].x+8)-Math.abs(slots[b].x+8))[0]]; TAGS.find(t=>t.el.id==='t11').v.set(fs.x,fs.y+1.75,0)}
 const SVGNS='http://www.w3.org/2000/svg', leadersSvg=document.getElementById('leaders');
 TAGS.forEach(t=>{if(!t.d)return; t.el.classList.toggle('left',t.d[0]<0);
   t.line=document.createElementNS(SVGNS,'line'); t.ring=document.createElementNS(SVGNS,'circle'); t.dot=document.createElementNS(SVGNS,'circle');
@@ -636,37 +729,46 @@ function frame(){
   camAt(S);
 
   // shadow camera follows the shot: tight on the turbine, wide on the roof
-  const wide=Math.max(0,Math.min(1,(S-2.3)/.9)), half=3+wide*31;
+  const wide=Math.max(0,Math.min(1,(S-3.3)/.9)), half=3+wide*31;
   tmp.set(0,0,wide*11); sun.target.position.copy(tmp); sun.position.copy(tmp).addScaledVector(SUN_DIR,60);
   const sc=sun.shadow.camera; sc.left=sc.bottom=-half; sc.right=sc.top=half; sc.far=140; sc.updateProjectionMatrix();
 
   // wind speed story
-  const ramp=Math.max(0,Math.min(1,(S-1.6)/1.2));
-  const wind=S<3.4?2.5+ramp*15.5:6;
+  const ramp=Math.max(0,Math.min(1,(S-2.6)/1.2));
+  const wind=S<4.4?2.5+ramp*15.5:6;
   const spin=reduce?0:(.6+wind*.35);
   angle+=spin*dt;
-  hero.userData.rotors.forEach(r=>r.rotor.rotation.y=r.dir*angle);
+  const open=band(S,1,1,.6), oe=open*open*(3-2*open);
+  hero.userData.rotors.forEach((r,k)=>{r.rotor.rotation.y=r.dir*angle; r.rotor.position.x=(k?.28:-.28)+(k?1:-1)*oe*.1});
+  hero.userData.top.forEach(o=>o.m.position.y=o.y+oe*.5); hero.userData.gens.forEach((g,k)=>{g.position.y=.1+RH+.055+oe*.25; g.position.x=(k?.28:-.28)+(k?1:-1)*oe*.1});
+  fpWind.userData.rotors.forEach(r=>r.rotor.rotation.y=r.dir*angle);
+  const fo=STILL?(+STILL===6?1:0):band(S,6,6,.5); fp.visible=fo>0; fp.scale.setScalar(Math.max(.001,fo));
+  const om=band(S,2,2,.5); arrowMat.opacity=om*.95; ringMat.opacity=om*.8; omni.visible=om>0;
+  if(om>0){const st=time/1.8, h=Math.floor(st)*1.9+(.5-.5*Math.cos(Math.PI*Math.min(1,(st%1)*2.2)))*1.9; arrows.rotation.y=reduce?0:h;
+    arrows.children.forEach((a,i)=>a.position.x=a.userData.x0+((time*1.1+i*.13)%.5))}
+  const fl=band(S,5,5,.5), wantFail=fl>.5; if(wantFail!==failOn){failOn=wantFail; const c=new THREE.Color(failOn?'#4A5058':'#FFFFFF');
+    FAIL.forEach(i=>inst.forEach(im=>{im.setColorAt(i,c)})); inst.forEach(im=>im.instanceColor.needsUpdate=true)}
+  const pct=Math.round(100-10*fl); if(pct!==failShown){failShown=pct; okPct.textContent=pct+'%'; okBar.style.width=pct+'%'}
 
   // stacking: tiers drop into the frame one after another, then the solar canopy lands on top
-  const stack=STILL?1:Math.max(0,Math.min(1,(S-2.35)/1.0));
+  const stack=STILL?1:Math.max(0,Math.min(1,(S-3.35)/1.0));
   frameGroups.forEach(g=>{g.visible=stack>0;g.scale.y=Math.max(.0001,Math.min(1,stack*3))});
   slots.forEach((s,i)=>{
     const p=Math.max(0,Math.min(1,stack*3.6-.35-s.t*.85-(s.x+20)/40*.25)), e=1-Math.pow(1-p,3), drop=(1-e)*3;
     const scl=p<.001?.0001:1;
     for(let kk=0;kk<2;kk++){const dir=kk?-1:1, a=dir*(angle+i*.7);
-      Q.setFromAxisAngle(UP,a); m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.2+drop,0),Q,SC.set(scl,scl,scl));
+      Q.setFromAxisAngle(UP,a); const dead=failOn&&FAIL.has(i); if(dead)Q.setFromAxisAngle(UP,dir*i*.7); m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.1+drop,0),Q,SC.set(scl,scl,scl));
       inst[kk*2].setMatrixAt(i,m4); inst[kk*2+1].setMatrixAt(i,m4);
-      m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.09+drop,0),Q.identity(),SC); genInst.setMatrixAt(i*2+kk,m4)}
+      m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.1+RH+.055+drop,0),Q.identity(),SC); genInst.setMatrixAt(i*2+kk,m4)}
   });
   inst.forEach(im=>im.instanceMatrix.needsUpdate=true); genInst.instanceMatrix.needsUpdate=true;
   const cp_=Math.max(0,Math.min(1,(stack-.82)/.18)), ce=1-Math.pow(1-cp_,3);
   canopies.forEach(g=>{g.visible=cp_>0;g.position.y=(1-ce)*4});
-  const rowsOn=STILL?1:Math.max(0,Math.min(1,(S-2.5)/.8)); rowsIM.visible=legs.visible=rowsOn>0;
+  const rowsOn=STILL?1:Math.max(0,Math.min(1,(S-3.5)/.8)); rowsIM.visible=legs.visible=rowsOn>0;
   rowsIM.position.y=legs.position.y=(1-rowsOn)*-1.4;
 
   // open-up beat on the hero unit
-  const open=band(S,1,1,.6);
-  blueMat.opacity=limeMat.opacity=1-open*.75; genMat.emissiveIntensity=open*(.6+.3*Math.sin(time*3));
+  blueMat.opacity=limeMat.opacity=1-open*.2; genMat.emissiveIntensity=open*(.6+.3*Math.sin(time*3));
 
   // labels
   const sm=mobile()?.45:1;
@@ -676,23 +778,24 @@ function frame(){
     if(t.d){const w=t.el.offsetWidth, left=mobile()?x>innerWidth/2:t.d[0]<0; t.el.classList.toggle('left',left);
       lx=x+(left?-1:1)*Math.abs(t.d[0])*sm; ly=Math.min(mobile()?innerHeight*.5:innerHeight-40,Math.max(80,y+t.d[1]*sm));
       lx=left?Math.max(w+8,lx):Math.min(innerWidth-w-8,lx)}
-    t.el.style.left=lx+'px'; t.el.style.top=ly+'px'; t.el.style.opacity=o;
+    ly=Math.max(mobile()?100:80,ly); t.el.style.left=lx+'px'; t.el.style.top=ly+'px'; t.el.style.opacity=o; t.el.style.visibility=o>.02?'visible':'hidden';
     if(t.line){t.line.setAttribute('x1',x);t.line.setAttribute('y1',y);t.line.setAttribute('x2',lx);t.line.setAttribute('y2',ly);
       for(const c of [t.ring,t.dot]){c.setAttribute('cx',x);c.setAttribute('cy',y)}
-      t.line.style.opacity=t.ring.style.opacity=t.dot.style.opacity=o}});
+      t.line.style.opacity=t.ring.style.opacity=t.dot.style.opacity=o;
+      t.line.style.visibility=t.ring.style.visibility=t.dot.style.visibility=o>.02?'visible':'hidden'}});
 
   // curve readout
-  const cp=band(S,2,2,.6); cpath.style.strokeDashoffset=L*(1-ramp);
+  const cp=band(S,3,3,.6); cpath.style.strokeDashoffset=L*(1-ramp);
   const pt=cpath.getPointAtLength(L*ramp); cdot.setAttribute('cx',pt.x); cdot.setAttribute('cy',pt.y);
   document.getElementById('ws').firstChild.nodeValue=wind.toFixed(1);
   document.getElementById('pw').firstChild.nodeValue=Math.round(powerAt(wind));
   streakMat.opacity=cp*Math.min(1,wind/10)*.8;
   streaks.forEach(l=>{l.position.x+=dt*wind*.35; if(l.position.x>3)l.position.x=-3});
 
-  panelMat.emissiveIntensity=band(S,4,4,.6)*(.06+.05*Math.sin(time*2));
+  panelMat.emissiveIntensity=band(S,7,7,.6)*(.06+.05*Math.sin(time*2));
 
   // day -> dusk (beats 5-6)
-  const dusk=Math.min(band(S,6,7,.7),1);
+  const dusk=Math.min(band(S,9,10,.7),1);
   skyU.top.value.copy(skyDay[0]).lerp(skyDusk[0],dusk); skyU.bot.value.copy(skyDay[1]).lerp(skyDusk[1],dusk);
   scene.fog.color.copy(skyU.bot.value); sun.intensity=2.6*(1-dusk*.95); hemi.intensity=.75*(1-dusk*.78);
   scene.environmentIntensity=1-dusk*.82;
@@ -702,14 +805,14 @@ function frame(){
   mSolar.style.width=(solarOut*90)+'%'; mWind.style.width=(windOut*100)+'%';
   tSolar.textContent=solarOut<.05?'resting':'generating'; tWind.textContent='generating';
   // add-ons: sprinkler spray over the solar rows
-  const spr=band(S,5,5,.45); sprayMat.opacity=spr*.85; pipes.visible=S>2.8;
+  const spr=band(S,8,8,.45); sprayMat.opacity=spr*.85; pipes.visible=S>3.8;
   if(spr>0){for(let i=0;i<SPRAY;i++){sprT[i]=(sprT[i]+dt*.9)%1;const t=sprT[i],b=sprBase[i];
     sprPos[i*3]=b[0]+b[2]*t; sprPos[i*3+1]=1.3+1.1*t-1.9*t*t; sprPos[i*3+2]=b[1]+1.9*t}
     sprGeo.attributes.position.needsUpdate=true}
-  flowU.time.value=time; flowU.alpha.value=band(S,6,6,.45);
+  flowU.time.value=time; flowU.alpha.value=band(S,9,9,.45);
 
   clouds.forEach(c=>{c.position.x+=c.userData.v*dt*(reduce?0:1); if(c.position.x>200)c.position.x=-200; if(c.scale.x<6&&c.position.x>7)c.position.x=-7;
-    c.material.opacity=c.scale.x<6?.75*(1-Math.min(1,S/2.6)):.75});
+    c.material.opacity=c.scale.x<6?.75*(1-Math.min(1,S/3.6)):.75});
 
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
