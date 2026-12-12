@@ -254,7 +254,7 @@
       <p class="m-only">A wind wall is hundreds of small turbines. If 10% are down, 90% still generate.</p>
       <p class="m-hide">A 1 MW tower turbine is one machine: one fault, one gearbox failure or one service visit, and the whole megawatt stops. A Necon wind wall is made of many 1 kW units. If one in ten is down, the other nine keep generating, and a failed unit is swapped by hand in an afternoon, with no crane.</p>
       <div class="bars" aria-label="Output when units fail">
-        <div class="bar">Necon wind wall, 10% of units down: <b id="okPct">90%</b> still generating<i id="okBar" style="width:90%;background:var(--grad)"></i></div>
+        <div class="bar">Necon wind wall, <b id="downPct">10%</b> of units down (<span id="downN">9</span>): <b id="okPct">90%</b> still generating<i id="okBar" style="width:90%;background:var(--grad)"></i></div>
         <div class="bar">One 1 MW tower turbine with one fault: 0%<i style="width:1.5%;background:#C9D2D9"></i></div>
       </div>
       <div class="specs">
@@ -579,7 +579,8 @@ const WALLS=[{k0:-14,k1:0},{k0:2,k1:15}];          // column indices; hero sits 
 const slots=[]; WALLS.forEach((w,wi)=>{for(let k=w.k0;k<=w.k1;k++)for(let t=0;t<TIERS;t++){if(k===0&&t===0)continue;slots.push({x:k*PITCH,y:t*TIER,t,wi})}});
 const N=slots.length;
 const inst=[[0,wallBlue],[1,wallLime],[0,wallLime],[1,wallBlue]].map(([p,m])=>{const im=new THREE.InstancedMesh(PART[p],m,N);im.castShadow=true;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*3).fill(1),3);scene.add(im);return im});
-const FAIL=new Set(slots.map((s,i)=>i).filter(i=>slots[i].wi===0&&(i*7)%10===3)); let failOn=false, failShown=-1;
+const TOTAL=N+1, NF=Math.round(TOTAL*.1), FAIL_ORDER=[23,67,0,50,10,30,80,46,57].slice(0,NF);  // ~10% of the wall, evenly spread: 2 of ~21 in the phone shot, 3 of ~26 on desktop; a visible one goes first
+const FAIL=new Set(); let failShown=-1; const GREY=new THREE.Color('#4A5058'), WHITE=new THREE.Color('#FFFFFF');
 const genInst=new THREE.InstancedMesh(new THREE.BoxGeometry(.34,.09,.32),genMat,N*2); genInst.castShadow=true; scene.add(genInst);
 const frameGroups=WALLS.map(()=>{const g=new THREE.Group();scene.add(g);return g});
 const beam=new THREE.BoxGeometry(1,1,1);
@@ -709,7 +710,7 @@ const TAGS=[
   {el:'t5',p:[12.6,1.9,23.2],on:s=>band(s,9,9,.4)},
   {el:'t6',p:[12.6,-BH+1.9,BZC+BZ/2+1.2],on:s=>band(s,9,9,.4)},
 ].map(t=>({...t,el:document.getElementById(t.el),v:new THREE.Vector3(...t.p)}));
-{const fs=slots[[...FAIL].sort((a,b)=>Math.abs(slots[a].x+8)-Math.abs(slots[b].x+8))[0]]; TAGS.find(t=>t.el.id==='t11').v.set(fs.x,fs.y+1.75,0)}
+{const fs=slots[[...FAIL_ORDER].sort((a,b)=>Math.abs(slots[a].x+8)-Math.abs(slots[b].x+8))[0]]; TAGS.find(t=>t.el.id==='t11').v.set(fs.x,fs.y+1.75,0)}
 const SVGNS='http://www.w3.org/2000/svg', leadersSvg=document.getElementById('leaders');
 TAGS.forEach(t=>{if(!t.d)return; t.el.classList.toggle('left',t.d[0]<0);
   t.line=document.createElementNS(SVGNS,'line'); t.ring=document.createElementNS(SVGNS,'circle'); t.dot=document.createElementNS(SVGNS,'circle');
@@ -746,9 +747,13 @@ function frame(){
   const om=band(S,2,2,.5); arrowMat.opacity=om*.95; ringMat.opacity=om*.8; omni.visible=om>0;
   if(om>0){const st=time/1.8, h=Math.floor(st)*1.9+(.5-.5*Math.cos(Math.PI*Math.min(1,(st%1)*2.2)))*1.9; arrows.rotation.y=reduce?0:h;
     arrows.children.forEach((a,i)=>a.position.x=a.userData.x0+((time*1.1+i*.13)%.5))}
-  const fl=band(S,5,5,.5), wantFail=fl>.5; if(wantFail!==failOn){failOn=wantFail; const c=new THREE.Color(failOn?'#4A5058':'#FFFFFF');
-    FAIL.forEach(i=>inst.forEach(im=>{im.setColorAt(i,c)})); inst.forEach(im=>im.instanceColor.needsUpdate=true)}
-  const pct=Math.round(100-10*fl); if(pct!==failShown){failShown=pct; okPct.textContent=pct+'%'; okBar.style.width=pct+'%'}
+  // one number drives everything: how many units are down right now
+  const fl=band(S,5,5,.5), nDown=Math.round(fl*FAIL_ORDER.length);
+  if(nDown!==failShown){failShown=nDown;
+    FAIL_ORDER.forEach((i,k)=>{const d=k<nDown; if(d!==FAIL.has(i)){d?FAIL.add(i):FAIL.delete(i); inst.forEach(im=>im.setColorAt(i,d?GREY:WHITE))}});
+    inst.forEach(im=>im.instanceColor.needsUpdate=true);
+    const dp=Math.round(nDown/TOTAL*100), ok=100-dp;
+    downPct.textContent=dp+'%'; downN.textContent=nDown+' of '+TOTAL; okPct.textContent=ok+'%'; okBar.style.width=ok+'%'}
 
   // stacking: tiers drop into the frame one after another, then the solar canopy lands on top
   const stack=STILL?1:Math.max(0,Math.min(1,(S-3.35)/1.0));
@@ -757,7 +762,7 @@ function frame(){
     const p=Math.max(0,Math.min(1,stack*3.6-.35-s.t*.85-(s.x+20)/40*.25)), e=1-Math.pow(1-p,3), drop=(1-e)*3;
     const scl=p<.001?.0001:1;
     for(let kk=0;kk<2;kk++){const dir=kk?-1:1, a=dir*(angle+i*.7);
-      Q.setFromAxisAngle(UP,a); const dead=failOn&&FAIL.has(i); if(dead)Q.setFromAxisAngle(UP,dir*i*.7); m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.1+drop,0),Q,SC.set(scl,scl,scl));
+      Q.setFromAxisAngle(UP,a); const dead=FAIL.has(i); if(dead)Q.setFromAxisAngle(UP,dir*i*.7); m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.1+drop,0),Q,SC.set(scl,scl,scl));
       inst[kk*2].setMatrixAt(i,m4); inst[kk*2+1].setMatrixAt(i,m4);
       m4.compose(V.set(s.x+(kk?.28:-.28),s.y+.1+RH+.055+drop,0),Q.identity(),SC); genInst.setMatrixAt(i*2+kk,m4)}
   });
